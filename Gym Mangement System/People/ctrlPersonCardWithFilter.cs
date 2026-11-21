@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace Gym_Mangement_System.Members
 {
-    public partial class ctrlMemberCard : UserControl
+    public partial class ctrlPersonCardWithFilter : UserControl
     {
-        public ctrlMemberCard()
+        public ctrlPersonCardWithFilter()
         {
             InitializeComponent();
         }

@@ -1,0 +1,285 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace GymDataAccessLayer
+{
+    public class clsMembershipsData
+    {
+        public static bool GetMembershipInfoByMembershipID(int MembershipID, ref DateTime StartDate,
+            ref DateTime ExpirationDate, ref decimal BasePrice, ref decimal Discount, ref decimal TotalPrice,
+            ref bool IsCancelled, ref DateTime CancellationDate, ref int MembershipPlanID, ref int MemberID)
+        {
+            bool isFound = false;
+
+            string query = "SELECT * FROM Memberships WHERE MembershipID = @MembershipID";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@MembershipID", MembershipID);
+
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            isFound = true;
+                            StartDate = (DateTime)reader["StartDate"];
+                            ExpirationDate = (DateTime)reader["EndDate"];
+                            BasePrice = (decimal)reader["BasePrice"];
+                            Discount = (decimal)reader["Discount"];
+                            TotalPrice = (decimal)reader["TotalPrice"];
+                            IsCancelled = (bool)reader["IsCancelled"];
+                            CancellationDate = reader["CancellationDate"] != DBNull.Value ? (DateTime)reader["CancellationDate"]
+                            : DateTime.MinValue;
+                            MembershipPlanID = (int)reader["MembershipPlanID"];
+                            MemberID = (int)reader["MemberID"];
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                clsEventLog.LogException(ex);
+                isFound = false;
+            }
+
+            return isFound;
+        }
+
+        public static bool GetMembershipInfoByMemberID(int MemberID, ref int MembershipID, ref DateTime StartDate,
+         ref DateTime ExpirationDate, ref decimal BasePrice, ref decimal Discount, ref decimal TotalPrice,
+         ref bool IsCancelled, ref DateTime CancellationDate, ref int MembershipPlanID)
+        {
+            bool isFound = false;
+
+            string query = "SELECT TOP 1 * FROM Memberships WHERE MemberID = @MemberID ORDER BY MembershipID DESC";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@MemberID", MemberID);
+
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            isFound = true;
+                            MembershipID = (int)reader["MembershipID"];
+                            StartDate = (DateTime)reader["StartDate"];
+                            ExpirationDate = (DateTime)reader["EndDate"];
+                            BasePrice = (decimal)reader["BasePrice"];
+                            Discount = (decimal)reader["Discount"];
+                            TotalPrice = (decimal)reader["TotalPrice"];
+                            IsCancelled = (bool)reader["IsCancelled"];
+                            CancellationDate = reader["CancellationDate"] != DBNull.Value
+                                ? (DateTime)reader["CancellationDate"]
+                                : DateTime.MinValue;
+                            MembershipPlanID = (int)reader["MembershipPlanID"];
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                clsEventLog.LogException(ex);
+                isFound = false;
+            }
+
+            return isFound;
+        }
+
+        public static DataTable GetAllMemberships()
+        {
+            DataTable dt = new DataTable();
+
+            string query = "SELECT * FROM Memberships_View ORDER BY MembershipID DESC";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.HasRows)
+                        {
+                            dt.Load(reader);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                clsEventLog.LogException(ex);
+            }
+
+            return dt;
+        }
+
+        public static int AddNewMembership(DateTime StartDate, DateTime ExpirationDate, decimal BasePrice,
+            decimal Discount, decimal TotalPrice, bool IsCancelled, DateTime CancellationDate,
+            int MembershipPlanID, int MemberID)
+        {
+            int MembershipID = -1;
+
+            string query = @"INSERT INTO Memberships 
+                         (StartDate, EndDate, BasePrice, Discount, TotalPrice, IsCancelled, CancellationDate, MembershipPlanID, MemberID)
+                         VALUES 
+                         (@StartDate, @EndDate, @BasePrice, @Discount, @TotalPrice, @IsCancelled, @CancellationDate, @MembershipPlanID, @MemberID);
+                         SELECT SCOPE_IDENTITY();";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@StartDate", StartDate);
+                    command.Parameters.AddWithValue("@EndDate", ExpirationDate);
+                    command.Parameters.AddWithValue("@BasePrice", BasePrice);
+                    command.Parameters.AddWithValue("@Discount", Discount);
+                    command.Parameters.AddWithValue("@TotalPrice", TotalPrice);
+                    command.Parameters.AddWithValue("@IsCancelled", IsCancelled);
+                    command.Parameters.AddWithValue("@CancellationDate",
+                        (!IsCancelled || CancellationDate == DateTime.MinValue) ? DBNull.Value : (object)CancellationDate);
+                    command.Parameters.AddWithValue("@MembershipPlanID", MembershipPlanID);
+                    command.Parameters.AddWithValue("@MemberID", MemberID);
+
+                    connection.Open();
+
+                    object result = command.ExecuteScalar();
+
+                    if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                    {
+                        MembershipID = insertedID;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                clsEventLog.LogException(ex);
+            }
+
+            return MembershipID;
+        }
+
+        public static bool UpdateMembership(int MembershipID, DateTime StartDate, DateTime ExpirationDate,
+            decimal BasePrice, decimal Discount, decimal TotalPrice, bool IsCancelled,
+            DateTime CancellationDate, int MembershipPlanID, int MemberID)
+        {
+            int rowsAffected = 0;
+
+            string query = @"UPDATE Memberships 
+                         SET StartDate = @StartDate,
+                             EndDate = @EndDate,
+                             BasePrice = @BasePrice,
+                             Discount = @Discount,
+                             TotalPrice = @TotalPrice,
+                             IsCancelled = @IsCancelled,
+                             CancellationDate = @CancellationDate,
+                             MembershipPlanID = @MembershipPlanID,
+                             MemberID = @MemberID
+                         WHERE MembershipID = @MembershipID";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@MembershipID", MembershipID);
+                    command.Parameters.AddWithValue("@StartDate", StartDate);
+                    command.Parameters.AddWithValue("@EndDate", ExpirationDate);
+                    command.Parameters.AddWithValue("@BasePrice", BasePrice);
+                    command.Parameters.AddWithValue("@Discount", Discount);
+                    command.Parameters.AddWithValue("@TotalPrice", TotalPrice);
+                    command.Parameters.AddWithValue("@IsCancelled", IsCancelled);
+                    command.Parameters.AddWithValue("@CancellationDate",
+                        (!IsCancelled || CancellationDate == DateTime.MinValue) ? DBNull.Value : (object)CancellationDate);
+                    command.Parameters.AddWithValue("@MembershipPlanID", MembershipPlanID);
+                    command.Parameters.AddWithValue("@MemberID", MemberID);
+
+                    connection.Open();
+                    rowsAffected = command.ExecuteNonQuery();
+                }
+            }
+            catch (Exception ex)
+            {
+                clsEventLog.LogException(ex);
+                return false;
+            }
+
+            return (rowsAffected > 0);
+        }
+
+        public static int GetTotalActiveMembershipsCount()
+        {
+            int count = 0;
+
+            string query = @"SELECT COUNT(*) FROM Memberships 
+                         WHERE IsCancelled = 0 AND EndDate >= CAST(GETDATE() AS DATE);";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    connection.Open();
+
+                    object result = command.ExecuteScalar();
+
+                    if (result != null && int.TryParse(result.ToString(), out int total))
+                    {
+                        count = total;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                clsEventLog.LogException(ex);
+            }
+
+            return count;
+        }
+
+        public static int GetTotalExpiredMembershipsCount()
+        {
+            int count = 0;
+
+            string query = @"SELECT COUNT(*) FROM Memberships 
+                         WHERE IsCancelled = 1 AND EndDate < CAST(GETDATE() AS DATE);";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    connection.Open();
+
+                    object result = command.ExecuteScalar();
+
+                    if (result != null && int.TryParse(result.ToString(), out int total))
+                    {
+                        count = total;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                clsEventLog.LogException(ex);
+            }
+
+            return count;
+        }
+    }
+}

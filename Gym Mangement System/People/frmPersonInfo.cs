@@ -10,11 +10,18 @@ using System.Windows.Forms;
 
 namespace Gym_Mangement_System.Members
 {
-    public partial class frmAddUpdateMember : Form
+    public partial class frmPersonInfo : Form
     {
-        public frmAddUpdateMember()
+        private int _PersonID = -1;
+        public frmPersonInfo(int personID)
         {
             InitializeComponent();
+            _PersonID = personID;
+        }
+
+        private void frmMemberInfo_Load(object sender, EventArgs e)
+        {
+            ctrlPersonCard1.LoadData(_PersonID);
         }
     }
 }

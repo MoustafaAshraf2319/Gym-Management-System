@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace GymBusinessLayer
 {
-    public class Class1
+    public class clsUtil
     {
+
     }
 }
