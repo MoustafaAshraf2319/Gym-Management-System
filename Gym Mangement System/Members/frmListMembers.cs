@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Gym_Mangement_System.Members
+namespace Gym_Management_System.Members
 {
     public partial class frmListMembers : Form
     {

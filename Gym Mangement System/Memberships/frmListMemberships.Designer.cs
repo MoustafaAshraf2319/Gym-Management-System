@@ -1,4 +1,4 @@
-﻿namespace Gym_Mangement_System.Memberships
+﻿namespace Gym_Management_System.Memberships
 {
     partial class frmListMemberships
     {
@@ -28,7 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            this.components = new System.ComponentModel.Container();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblRecordsCount = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
@@ -36,10 +37,17 @@
             this.txtFilterValue = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.dgvMemberships = new System.Windows.Forms.DataGridView();
+            this.cmsMemberships = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.showMembershipDetailsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.addNewMembershipToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.editToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.cancelToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnAddNewMembership = new System.Windows.Forms.Button();
             this.pbPersonImage = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMemberships)).BeginInit();
+            this.cmsMemberships.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbPersonImage)).BeginInit();
             this.SuspendLayout();
             // 
@@ -116,31 +124,84 @@
             this.dgvMemberships.AllowUserToResizeRows = false;
             this.dgvMemberships.BackgroundColor = System.Drawing.Color.White;
             this.dgvMemberships.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvMemberships.ContextMenuStrip = this.cmsMemberships;
             this.dgvMemberships.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
             this.dgvMemberships.Location = new System.Drawing.Point(4, 289);
             this.dgvMemberships.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dgvMemberships.MultiSelect = false;
             this.dgvMemberships.Name = "dgvMemberships";
             this.dgvMemberships.ReadOnly = true;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvMemberships.RowHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvMemberships.RowHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvMemberships.RowHeadersWidth = 51;
             this.dgvMemberships.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvMemberships.Size = new System.Drawing.Size(1294, 371);
             this.dgvMemberships.TabIndex = 103;
             this.dgvMemberships.TabStop = false;
             // 
+            // cmsMemberships
+            // 
+            this.cmsMemberships.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.cmsMemberships.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.showMembershipDetailsToolStripMenuItem,
+            this.addNewMembershipToolStripMenuItem,
+            this.editToolStripMenuItem,
+            this.deleteToolStripMenuItem,
+            this.cancelToolStripMenuItem});
+            this.cmsMemberships.Name = "cmsMemberships";
+            this.cmsMemberships.Size = new System.Drawing.Size(256, 162);
+            // 
+            // showMembershipDetailsToolStripMenuItem
+            // 
+            this.showMembershipDetailsToolStripMenuItem.Image = global::Gym_Management_System.Properties.Resources.PersonDetails_32;
+            this.showMembershipDetailsToolStripMenuItem.Name = "showMembershipDetailsToolStripMenuItem";
+            this.showMembershipDetailsToolStripMenuItem.Size = new System.Drawing.Size(255, 26);
+            this.showMembershipDetailsToolStripMenuItem.Text = "Show Membership Details";
+            this.showMembershipDetailsToolStripMenuItem.Click += new System.EventHandler(this.showMembershipDetailsToolStripMenuItem_Click);
+            // 
+            // addNewMembershipToolStripMenuItem
+            // 
+            this.addNewMembershipToolStripMenuItem.Image = global::Gym_Management_System.Properties.Resources.Application_Types_64;
+            this.addNewMembershipToolStripMenuItem.Name = "addNewMembershipToolStripMenuItem";
+            this.addNewMembershipToolStripMenuItem.Size = new System.Drawing.Size(255, 26);
+            this.addNewMembershipToolStripMenuItem.Text = "Add New Membership";
+            this.addNewMembershipToolStripMenuItem.Click += new System.EventHandler(this.addNewMembershipToolStripMenuItem_Click);
+            // 
+            // editToolStripMenuItem
+            // 
+            this.editToolStripMenuItem.Image = global::Gym_Management_System.Properties.Resources.edit_32;
+            this.editToolStripMenuItem.Name = "editToolStripMenuItem";
+            this.editToolStripMenuItem.Size = new System.Drawing.Size(255, 26);
+            this.editToolStripMenuItem.Text = "Edit";
+            this.editToolStripMenuItem.Click += new System.EventHandler(this.editToolStripMenuItem_Click);
+            // 
+            // deleteToolStripMenuItem
+            // 
+            this.deleteToolStripMenuItem.Image = global::Gym_Management_System.Properties.Resources.Delete_32;
+            this.deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
+            this.deleteToolStripMenuItem.Size = new System.Drawing.Size(255, 26);
+            this.deleteToolStripMenuItem.Text = "Delete";
+            this.deleteToolStripMenuItem.Click += new System.EventHandler(this.deleteToolStripMenuItem_Click);
+            // 
+            // cancelToolStripMenuItem
+            // 
+            this.cancelToolStripMenuItem.Image = global::Gym_Management_System.Properties.Resources.cross_32;
+            this.cancelToolStripMenuItem.Name = "cancelToolStripMenuItem";
+            this.cancelToolStripMenuItem.Size = new System.Drawing.Size(255, 26);
+            this.cancelToolStripMenuItem.Text = "Cancel";
+            this.cancelToolStripMenuItem.Click += new System.EventHandler(this.cancelToolStripMenuItem_Click);
+            // 
             // btnClose
             // 
             this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClose.Image = global::Gym_Mangement_System.Properties.Resources.Close_32;
+            this.btnClose.Image = global::Gym_Management_System.Properties.Resources.Close_32;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnClose.Location = new System.Drawing.Point(1163, 670);
             this.btnClose.Name = "btnClose";
@@ -152,17 +213,18 @@
             // btnAddNewMembership
             // 
             this.btnAddNewMembership.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddNewMembership.Image = global::Gym_Mangement_System.Properties.Resources.Add_New_User_32;
+            this.btnAddNewMembership.Image = global::Gym_Management_System.Properties.Resources.Add_New_User_32;
             this.btnAddNewMembership.Location = new System.Drawing.Point(1210, 225);
             this.btnAddNewMembership.Name = "btnAddNewMembership";
             this.btnAddNewMembership.Size = new System.Drawing.Size(88, 55);
             this.btnAddNewMembership.TabIndex = 111;
             this.btnAddNewMembership.UseVisualStyleBackColor = true;
+            this.btnAddNewMembership.Click += new System.EventHandler(this.btnAddNewMembership_Click);
             // 
             // pbPersonImage
             // 
             this.pbPersonImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pbPersonImage.Image = global::Gym_Mangement_System.Properties.Resources.Applications;
+            this.pbPersonImage.Image = global::Gym_Management_System.Properties.Resources.Applications;
             this.pbPersonImage.InitialImage = null;
             this.pbPersonImage.Location = new System.Drawing.Point(577, 12);
             this.pbPersonImage.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
@@ -194,6 +256,7 @@
             this.Text = "frmListMemberships";
             this.Load += new System.EventHandler(this.frmListMemberships_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvMemberships)).EndInit();
+            this.cmsMemberships.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pbPersonImage)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -212,5 +275,11 @@
         private System.Windows.Forms.TextBox txtFilterValue;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.DataGridView dgvMemberships;
+        private System.Windows.Forms.ContextMenuStrip cmsMemberships;
+        private System.Windows.Forms.ToolStripMenuItem showMembershipDetailsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem addNewMembershipToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem editToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem deleteToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem cancelToolStripMenuItem;
     }
 }

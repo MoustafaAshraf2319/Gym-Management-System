@@ -16,13 +16,13 @@ namespace GymBusinessLayer
         public clsPerson PersonInfo;
 
         public int MemberID { private set; get; }
-        public int PersonID { private set; get; }
+        public int PersonID {  set; get; }
 
         public clsMember()
         {
             this.MemberID = -1;
             this.PersonID = -1;
-            this.PersonInfo = new clsPerson();
+            this.PersonInfo = null;
             Mode = enMode.AddNew;
         }
 
@@ -37,9 +37,17 @@ namespace GymBusinessLayer
 
         private bool _AddNewMember()
         {
-            if (!this.PersonInfo.Save())
+            if (this.PersonID == -1)
+            {
+                if (this.PersonInfo == null || !this.PersonInfo.Save())
+                    return false;
+
+                this.PersonID = this.PersonInfo.PersonID;
+            }
+
+            if (this.PersonID <= 0)
                 return false;
-            this.PersonID = this.PersonInfo.PersonID;
+           
 
             this.MemberID = clsMemberData.AddNewMember(this.PersonID);
 
@@ -70,7 +78,7 @@ namespace GymBusinessLayer
         {
             int MemberID = -1;
 
-            if (!clsMemberData.GetMemberInfoByMemberID(PersonID, ref MemberID))
+            if (!clsMemberData.GetMemberInfoByPersonID(PersonID, ref MemberID))
                 return null;
 
             clsPerson person = clsPerson.Find(PersonID);

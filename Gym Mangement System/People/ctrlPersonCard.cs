@@ -1,4 +1,4 @@
-﻿using Gym_Mangement_System.Properties;
+﻿using Gym_Management_System.Properties;
 using GymBusinessLayer;
 using System;
 using System.Collections.Generic;
@@ -11,14 +11,13 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
 
-namespace Gym_Mangement_System.Members
+namespace Gym_Management_System.Members
 {  
     public partial class ctrlPersonCard : UserControl
     {
         private clsPerson _Person;
         private clsMember _Member;
         private int _PersonID = -1;
-        private int _MemberID = -1;
         public int PersonID
         {
             get { return _PersonID; }

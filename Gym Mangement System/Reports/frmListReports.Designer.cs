@@ -1,4 +1,4 @@
-﻿namespace Gym_Mangement_System.Reports
+﻿namespace Gym_Management_System.Reports
 {
     partial class frmListReports
     {

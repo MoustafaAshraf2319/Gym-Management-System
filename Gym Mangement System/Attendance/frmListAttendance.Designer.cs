@@ -1,4 +1,4 @@
-﻿namespace Gym_Mangement_System.Attendance
+﻿namespace Gym_Management_System.Attendance
 {
     partial class frmListAttendance
     {

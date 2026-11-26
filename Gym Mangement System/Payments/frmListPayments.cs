@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Gym_Mangement_System.Payments
+namespace Gym_Management_System.Payments
 {
     public partial class frmListPayments : Form
     {

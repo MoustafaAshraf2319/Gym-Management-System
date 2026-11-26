@@ -6,7 +6,7 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{A9196827-E42C-43EB-A017-C60298B51671}</ProjectGuid>
     <OutputType>WinExe</OutputType>
-    <RootNamespace>Gym_Mangement_System</RootNamespace>
+    <RootNamespace>Gym_Management_System</RootNamespace>
     <AssemblyName>Gym Mangement System</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
@@ -76,11 +76,23 @@
     <Compile Include="frmMain.Designer.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="Memberships\frmAddUpdateMembership.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Memberships\frmAddUpdateMembership.Designer.cs">
+      <DependentUpon>frmAddUpdateMembership.cs</DependentUpon>
+    </Compile>
     <Compile Include="Memberships\frmListMemberships.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Memberships\frmListMemberships.Designer.cs">
       <DependentUpon>frmListMemberships.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Memberships\frmShowMembershipDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Memberships\frmShowMembershipDetails.Designer.cs">
+      <DependentUpon>frmShowMembershipDetails.cs</DependentUpon>
     </Compile>
     <Compile Include="People\ctrlPersonCard.cs">
       <SubType>UserControl</SubType>
@@ -111,12 +123,6 @@
     </Compile>
     <Compile Include="People\frmPersonInfo.Designer.cs">
       <DependentUpon>frmPersonInfo.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Payments\frmAddPayment.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Payments\frmAddPayment.Designer.cs">
-      <DependentUpon>frmAddPayment.cs</DependentUpon>
     </Compile>
     <Compile Include="Payments\frmListPayments.cs">
       <SubType>Form</SubType>
@@ -189,17 +195,20 @@
     <EmbeddedResource Include="frmMain.resx">
       <DependentUpon>frmMain.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Memberships\frmAddUpdateMembership.resx">
+      <DependentUpon>frmAddUpdateMembership.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Memberships\frmListMemberships.resx">
       <DependentUpon>frmListMemberships.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Memberships\frmShowMembershipDetails.resx">
+      <DependentUpon>frmShowMembershipDetails.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="People\frmAddUpdatePerson.resx">
       <DependentUpon>frmAddUpdatePerson.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="People\frmPersonInfo.resx">
       <DependentUpon>frmPersonInfo.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Payments\frmAddPayment.resx">
-      <DependentUpon>frmAddPayment.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Payments\frmListPayments.resx">
       <DependentUpon>frmListPayments.cs</DependentUpon>
@@ -334,6 +343,33 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\Close 321.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Application Types 64.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\SearchPerson.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Add Person 402.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Add Person 403.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Next 32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Close 322.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Save 321.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Prev 32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\cross 32.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

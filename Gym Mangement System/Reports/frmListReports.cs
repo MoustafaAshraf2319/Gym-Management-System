@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Gym_Mangement_System.Reports
+namespace Gym_Management_System.Reports
 {
     public partial class frmListReports : Form
     {

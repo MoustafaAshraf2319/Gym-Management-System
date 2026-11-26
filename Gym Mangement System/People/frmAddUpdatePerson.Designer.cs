@@ -1,4 +1,4 @@
-﻿namespace Gym_Mangement_System.Members
+﻿namespace Gym_Management_System.Members
 {
     partial class frmAddUpdatePerson
     {
@@ -124,7 +124,7 @@
             // 
             // pictureBox9
             // 
-            this.pictureBox9.Image = global::Gym_Mangement_System.Properties.Resources.Woman_32;
+            this.pictureBox9.Image = global::Gym_Management_System.Properties.Resources.Woman_32;
             this.pictureBox9.Location = new System.Drawing.Point(226, 132);
             this.pictureBox9.Name = "pictureBox9";
             this.pictureBox9.Size = new System.Drawing.Size(29, 26);
@@ -134,7 +134,7 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = global::Gym_Mangement_System.Properties.Resources.Man_32;
+            this.pictureBox1.Image = global::Gym_Management_System.Properties.Resources.Man_32;
             this.pictureBox1.Location = new System.Drawing.Point(118, 132);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(29, 26);
@@ -177,7 +177,7 @@
             // 
             // pictureBox8
             // 
-            this.pictureBox8.Image = global::Gym_Mangement_System.Properties.Resources.Person_32;
+            this.pictureBox8.Image = global::Gym_Management_System.Properties.Resources.Person_32;
             this.pictureBox8.Location = new System.Drawing.Point(118, 62);
             this.pictureBox8.Name = "pictureBox8";
             this.pictureBox8.Size = new System.Drawing.Size(29, 26);
@@ -231,7 +231,7 @@
             // 
             // pictureBox7
             // 
-            this.pictureBox7.Image = global::Gym_Mangement_System.Properties.Resources.Address_32;
+            this.pictureBox7.Image = global::Gym_Management_System.Properties.Resources.Address_32;
             this.pictureBox7.Location = new System.Drawing.Point(118, 208);
             this.pictureBox7.Name = "pictureBox7";
             this.pictureBox7.Size = new System.Drawing.Size(29, 26);
@@ -241,7 +241,7 @@
             // 
             // pictureBox4
             // 
-            this.pictureBox4.Image = global::Gym_Mangement_System.Properties.Resources.Calendar_32;
+            this.pictureBox4.Image = global::Gym_Management_System.Properties.Resources.Calendar_32;
             this.pictureBox4.Location = new System.Drawing.Point(487, 96);
             this.pictureBox4.Name = "pictureBox4";
             this.pictureBox4.Size = new System.Drawing.Size(29, 26);
@@ -251,7 +251,7 @@
             // 
             // pictureBox2
             // 
-            this.pictureBox2.Image = global::Gym_Mangement_System.Properties.Resources.Phone_32;
+            this.pictureBox2.Image = global::Gym_Management_System.Properties.Resources.Phone_32;
             this.pictureBox2.Location = new System.Drawing.Point(486, 135);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(29, 26);
@@ -275,7 +275,7 @@
             this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClose.Image = global::Gym_Mangement_System.Properties.Resources.Close_321;
+            this.btnClose.Image = global::Gym_Management_System.Properties.Resources.Close_321;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnClose.Location = new System.Drawing.Point(398, 314);
             this.btnClose.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
@@ -382,7 +382,7 @@
             // 
             this.pbPersonImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.pbPersonImage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pbPersonImage.Image = global::Gym_Mangement_System.Properties.Resources.Male_512;
+            this.pbPersonImage.Image = global::Gym_Management_System.Properties.Resources.Male_512;
             this.pbPersonImage.InitialImage = null;
             this.pbPersonImage.Location = new System.Drawing.Point(694, 56);
             this.pbPersonImage.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
@@ -395,7 +395,7 @@
             // btnSave
             // 
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btnSave.Image = global::Gym_Mangement_System.Properties.Resources.Save_32;
+            this.btnSave.Image = global::Gym_Management_System.Properties.Resources.Save_32;
             this.btnSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSave.Location = new System.Drawing.Point(534, 314);
             this.btnSave.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
@@ -441,7 +441,7 @@
             // 
             // pictureBox10
             // 
-            this.pictureBox10.Image = global::Gym_Mangement_System.Properties.Resources.Number_32;
+            this.pictureBox10.Image = global::Gym_Management_System.Properties.Resources.Number_32;
             this.pictureBox10.Location = new System.Drawing.Point(130, 50);
             this.pictureBox10.Name = "pictureBox10";
             this.pictureBox10.Size = new System.Drawing.Size(29, 26);

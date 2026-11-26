@@ -1,4 +1,4 @@
-﻿namespace Gym_Mangement_System.Users
+﻿namespace Gym_Management_System.Users
 {
     partial class frmUserInfo
     {

@@ -1,4 +1,4 @@
-﻿namespace Gym_Mangement_System.Payments
+﻿namespace Gym_Management_System.Payments
 {
     partial class frmListPayments
     {

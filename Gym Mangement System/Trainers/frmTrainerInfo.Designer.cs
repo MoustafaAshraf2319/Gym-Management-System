@@ -1,4 +1,4 @@
-﻿namespace Gym_Mangement_System.Trainers
+﻿namespace Gym_Management_System.Trainers
 {
     partial class frmTrainerInfo
     {

@@ -1,4 +1,4 @@
-﻿namespace Gym_Mangement_System.Members
+﻿namespace Gym_Management_System.Members
 {
     partial class ctrlPersonCard
     {
@@ -34,19 +34,19 @@
             this.lblGendor = new System.Windows.Forms.Label();
             this.lblAddress = new System.Windows.Forms.Label();
             this.lblFullName = new System.Windows.Forms.Label();
+            this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.label22 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.lblPersonID = new System.Windows.Forms.Label();
+            this.pbGendor = new System.Windows.Forms.PictureBox();
+            this.pictureBox8 = new System.Windows.Forms.PictureBox();
+            this.pictureBox7 = new System.Windows.Forms.PictureBox();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.label12 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.llEditPersonInfo = new System.Windows.Forms.LinkLabel();
-            this.pictureBox4 = new System.Windows.Forms.PictureBox();
-            this.pbGendor = new System.Windows.Forms.PictureBox();
-            this.pictureBox8 = new System.Windows.Forms.PictureBox();
-            this.pictureBox7 = new System.Windows.Forms.PictureBox();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.pbPersonImage = new System.Windows.Forms.PictureBox();
             this.gbMemberInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
@@ -83,7 +83,7 @@
             this.gbMemberInfo.Size = new System.Drawing.Size(896, 230);
             this.gbMemberInfo.TabIndex = 0;
             this.gbMemberInfo.TabStop = false;
-            this.gbMemberInfo.Text = "Member Info";
+            this.gbMemberInfo.Text = "Person Info";
             // 
             // lblPhone
             // 
@@ -141,6 +141,16 @@
             this.lblFullName.TabIndex = 159;
             this.lblFullName.Text = "[????]";
             // 
+            // pictureBox4
+            // 
+            this.pictureBox4.Image = global::Gym_Management_System.Properties.Resources.Calendar_32;
+            this.pictureBox4.Location = new System.Drawing.Point(516, 109);
+            this.pictureBox4.Name = "pictureBox4";
+            this.pictureBox4.Size = new System.Drawing.Size(31, 26);
+            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox4.TabIndex = 151;
+            this.pictureBox4.TabStop = false;
+            // 
             // label22
             // 
             this.label22.AutoSize = true;
@@ -173,6 +183,46 @@
             this.lblPersonID.Size = new System.Drawing.Size(68, 25);
             this.lblPersonID.TabIndex = 155;
             this.lblPersonID.Text = "[????]";
+            // 
+            // pbGendor
+            // 
+            this.pbGendor.Image = global::Gym_Management_System.Properties.Resources.Man_32;
+            this.pbGendor.Location = new System.Drawing.Point(117, 110);
+            this.pbGendor.Name = "pbGendor";
+            this.pbGendor.Size = new System.Drawing.Size(31, 26);
+            this.pbGendor.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbGendor.TabIndex = 158;
+            this.pbGendor.TabStop = false;
+            // 
+            // pictureBox8
+            // 
+            this.pictureBox8.Image = global::Gym_Management_System.Properties.Resources.Person_32;
+            this.pictureBox8.Location = new System.Drawing.Point(117, 66);
+            this.pictureBox8.Name = "pictureBox8";
+            this.pictureBox8.Size = new System.Drawing.Size(31, 26);
+            this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox8.TabIndex = 156;
+            this.pictureBox8.TabStop = false;
+            // 
+            // pictureBox7
+            // 
+            this.pictureBox7.Image = global::Gym_Management_System.Properties.Resources.Address_32;
+            this.pictureBox7.Location = new System.Drawing.Point(117, 153);
+            this.pictureBox7.Name = "pictureBox7";
+            this.pictureBox7.Size = new System.Drawing.Size(31, 26);
+            this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox7.TabIndex = 154;
+            this.pictureBox7.TabStop = false;
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Image = global::Gym_Management_System.Properties.Resources.Phone_32;
+            this.pictureBox2.Location = new System.Drawing.Point(515, 144);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(31, 26);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox2.TabIndex = 149;
+            this.pictureBox2.TabStop = false;
             // 
             // label12
             // 
@@ -230,61 +280,11 @@
             this.llEditPersonInfo.Text = "Edit Person Info";
             this.llEditPersonInfo.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.llEditPersonInfo_LinkClicked);
             // 
-            // pictureBox4
-            // 
-            this.pictureBox4.Image = global::Gym_Mangement_System.Properties.Resources.Calendar_32;
-            this.pictureBox4.Location = new System.Drawing.Point(516, 109);
-            this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(31, 26);
-            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox4.TabIndex = 151;
-            this.pictureBox4.TabStop = false;
-            // 
-            // pbGendor
-            // 
-            this.pbGendor.Image = global::Gym_Mangement_System.Properties.Resources.Man_32;
-            this.pbGendor.Location = new System.Drawing.Point(117, 110);
-            this.pbGendor.Name = "pbGendor";
-            this.pbGendor.Size = new System.Drawing.Size(31, 26);
-            this.pbGendor.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pbGendor.TabIndex = 158;
-            this.pbGendor.TabStop = false;
-            // 
-            // pictureBox8
-            // 
-            this.pictureBox8.Image = global::Gym_Mangement_System.Properties.Resources.Person_32;
-            this.pictureBox8.Location = new System.Drawing.Point(117, 66);
-            this.pictureBox8.Name = "pictureBox8";
-            this.pictureBox8.Size = new System.Drawing.Size(31, 26);
-            this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox8.TabIndex = 156;
-            this.pictureBox8.TabStop = false;
-            // 
-            // pictureBox7
-            // 
-            this.pictureBox7.Image = global::Gym_Mangement_System.Properties.Resources.Address_32;
-            this.pictureBox7.Location = new System.Drawing.Point(117, 153);
-            this.pictureBox7.Name = "pictureBox7";
-            this.pictureBox7.Size = new System.Drawing.Size(31, 26);
-            this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox7.TabIndex = 154;
-            this.pictureBox7.TabStop = false;
-            // 
-            // pictureBox2
-            // 
-            this.pictureBox2.Image = global::Gym_Mangement_System.Properties.Resources.Phone_32;
-            this.pictureBox2.Location = new System.Drawing.Point(515, 144);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(31, 26);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox2.TabIndex = 149;
-            this.pictureBox2.TabStop = false;
-            // 
             // pbPersonImage
             // 
             this.pbPersonImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.pbPersonImage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pbPersonImage.Image = global::Gym_Mangement_System.Properties.Resources.Male_512;
+            this.pbPersonImage.Image = global::Gym_Management_System.Properties.Resources.Male_512;
             this.pbPersonImage.InitialImage = null;
             this.pbPersonImage.Location = new System.Drawing.Point(690, 52);
             this.pbPersonImage.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);

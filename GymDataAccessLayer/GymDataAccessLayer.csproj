@@ -45,8 +45,11 @@
     <Compile Include="clsDataAccessSettings.cs" />
     <Compile Include="clsEventLog.cs" />
     <Compile Include="clsMemberData.cs" />
+    <Compile Include="clsMembershipPlanData.cs" />
     <Compile Include="clsMembershipsData.cs" />
+    <Compile Include="clsPaymentData.cs" />
     <Compile Include="clsPersonData.cs" />
+    <Compile Include="clsTrainerData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -23,6 +24,12 @@ namespace GymBusinessLayer
         public DateTime CancellationDate { get; set; }
         public int MembershipPlanID { get; set; }
         public int MemberID { get; set; }
+        public int PersonID { get; set; }
+
+        public clsMember MemberInfo { get;  set; }
+        public clsMembershipPlan PlanInfo { get;  set; }
+        public clsPayment PaymentInfo { get; set; }
+
 
         public clsMembership()
         {
@@ -36,13 +43,17 @@ namespace GymBusinessLayer
             this.CancellationDate = DateTime.MinValue;
             this.MembershipPlanID = -1;
             this.MemberID = -1;
+            this.MemberInfo = null;
+            this.PlanInfo = null;
+            this.PaymentInfo = new clsPayment();
 
             Mode = enMode.AddNew;
         }
 
         private clsMembership(int MembershipID, DateTime StartDate, DateTime ExpirationDate,
             decimal BasePrice, decimal Discount, decimal TotalPrice, bool IsCancelled,
-            DateTime CancellationDate, int MembershipPlanID, int MemberID)
+            DateTime CancellationDate, int MembershipPlanID, int MemberID, clsMember memberInfo,
+            clsMembershipPlan planInfo, clsPayment paymentInfo)
         {
             this.MembershipID = MembershipID;
             this.StartDate = StartDate;
@@ -54,18 +65,67 @@ namespace GymBusinessLayer
             this.CancellationDate = CancellationDate;
             this.MembershipPlanID = MembershipPlanID;
             this.MemberID = MemberID;
+            this.MemberInfo = memberInfo;
+            this.PlanInfo = planInfo;
+            this.PaymentInfo = paymentInfo;
 
-            Mode = enMode.Update;
+            Mode = enMode.Update;            
         }
 
         private bool _AddNewMembership()
         {
-            this.MembershipID = clsMembershipsData.AddNewMembership(
-                this.StartDate, this.ExpirationDate, this.BasePrice,
-                this.Discount, this.TotalPrice, this.IsCancelled,
-                this.CancellationDate, this.MembershipPlanID, this.MemberID);
+            if (this.PersonID <= 0) return false;
 
-            return (this.MembershipID != -1);
+            if (IsActiveMembershipExistsForPersonID(this.PersonID))
+                return false;
+
+            clsMembershipPlan plan = clsMembershipPlan.Find(this.MembershipPlanID);
+            if (plan == null || !plan.IsActive)
+                return false;
+
+            // 1) Checking Payment
+            if (this.Discount < 0 || this.Discount > this.BasePrice)
+                return false;
+
+            if (this.TotalPrice > 0)
+            {
+                if (this.PaymentInfo == null)
+                    return false;
+                //Current Condition
+                if (this.PaymentInfo.Amount != this.TotalPrice)
+                    return false;
+            }
+
+            // 2) Member
+            clsMember member = clsMember.FindByPersonID(this.PersonID);
+            if (member == null)
+            {
+                member = new clsMember();
+                member.PersonID = this.PersonID;
+                if (!member.Save())
+                    return false;
+            }
+            this.MemberID = member.MemberID;
+
+            // 3) Membership
+            this.MembershipID = clsMembershipsData.AddNewMembership(this.StartDate, this.ExpirationDate,
+                this.BasePrice, this.Discount, this.TotalPrice, this.IsCancelled, this.CancellationDate,
+                this.MembershipPlanID, this.MemberID);
+
+            if (this.MembershipID == -1)
+                return false;
+
+            // 4) Payment
+            if (this.TotalPrice > 0)
+            {
+                this.PaymentInfo.MembershipID = this.MembershipID;
+                this.PaymentInfo.PaymentDate = DateTime.Now;
+
+                if (!this.PaymentInfo.Save())
+                    return false;
+            }
+
+            return true;
         }
 
         private bool _UpdateMembership()
@@ -75,46 +135,6 @@ namespace GymBusinessLayer
                 this.BasePrice, this.Discount, this.TotalPrice,
                 this.IsCancelled, this.CancellationDate,
                 this.MembershipPlanID, this.MemberID);
-        }
-
-        public static clsMembership Find(int MembershipID)
-        {
-            DateTime StartDate = DateTime.Now, ExpirationDate = DateTime.Now, CancellationDate = DateTime.MinValue;
-            decimal BasePrice = 0, Discount = 0, TotalPrice = 0;
-            bool IsCancelled = false;
-            int MembershipPlanID = -1, MemberID = -1;
-
-            if (clsMembershipsData.GetMembershipInfoByMembershipID(MembershipID, ref StartDate,
-                ref ExpirationDate, ref BasePrice, ref Discount, ref TotalPrice,
-                ref IsCancelled, ref CancellationDate, ref MembershipPlanID, ref MemberID))
-            {
-                return new clsMembership(MembershipID, StartDate, ExpirationDate, BasePrice,
-                    Discount, TotalPrice, IsCancelled, CancellationDate, MembershipPlanID, MemberID);
-            }
-            else
-            {
-                return null;
-            }
-        }
-
-        public static clsMembership FindByMemberID(int MemberID)
-        {
-            int MembershipID = -1, MembershipPlanID = -1;
-            DateTime StartDate = DateTime.Now, ExpirationDate = DateTime.Now, CancellationDate = DateTime.MinValue;
-            decimal BasePrice = 0, Discount = 0, TotalPrice = 0;
-            bool IsCancelled = false;
-
-            if (clsMembershipsData.GetMembershipInfoByMemberID(MemberID, ref MembershipID, ref StartDate,
-                ref ExpirationDate, ref BasePrice, ref Discount, ref TotalPrice,
-                ref IsCancelled, ref CancellationDate, ref MembershipPlanID))
-            {
-                return new clsMembership(MembershipID, StartDate, ExpirationDate, BasePrice,
-                    Discount, TotalPrice, IsCancelled, CancellationDate, MembershipPlanID, MemberID);
-            }
-            else
-            {
-                return null;
-            }
         }
 
         public bool Save()
@@ -140,12 +160,72 @@ namespace GymBusinessLayer
                     {
                         return false;
                     }
-
                 case enMode.Update:
 
                     return _UpdateMembership();
             }
             return false;
+        }
+
+        public static clsMembership Find(int MembershipID)
+        {
+            DateTime StartDate = DateTime.Now, ExpirationDate = DateTime.Now, CancellationDate = DateTime.MinValue;
+            decimal BasePrice = 0, Discount = 0, TotalPrice = 0;
+            bool IsCancelled = false;
+            int MembershipPlanID = -1, MemberID = -1;
+
+            if (!clsMembershipsData.GetMembershipInfoByMembershipID(MembershipID, ref StartDate,
+                ref ExpirationDate, ref BasePrice, ref Discount, ref TotalPrice,
+                ref IsCancelled, ref CancellationDate, ref MembershipPlanID, ref MemberID))
+                return null;
+
+            clsMember member = clsMember.FindByMemberID(MemberID);
+            clsMembershipPlan plan = clsMembershipPlan.Find(MembershipPlanID);
+            clsPayment payment = clsPayment.FindByMembershipID(MembershipID);
+
+            if (member == null || plan == null)
+                return null;
+
+            return new clsMembership(MembershipID, StartDate, ExpirationDate, BasePrice, Discount,
+                TotalPrice, IsCancelled, CancellationDate, MembershipPlanID, MemberID, member, plan, payment);
+        }
+
+        public static clsMembership FindByMemberID(int MemberID)
+        {
+            int MembershipID = -1, MembershipPlanID = -1;
+            DateTime StartDate = DateTime.Now, ExpirationDate = DateTime.Now, CancellationDate = DateTime.MinValue;
+            decimal BasePrice = 0, Discount = 0, TotalPrice = 0;
+            bool IsCancelled = false;
+
+            if (!clsMembershipsData.GetMembershipInfoByMemberID(MemberID, ref MembershipID, ref StartDate,
+                ref ExpirationDate, ref BasePrice, ref Discount, ref TotalPrice,
+                ref IsCancelled, ref CancellationDate, ref MembershipPlanID))
+                return null;
+
+            clsMember member = clsMember.FindByMemberID(MemberID);
+            clsMembershipPlan plan = clsMembershipPlan.Find(MembershipPlanID);
+            clsPayment payment = clsPayment.FindByMembershipID(MembershipID);
+
+            if (member == null || plan == null || payment == null)
+                return null;
+
+            return new clsMembership(MembershipID, StartDate, ExpirationDate, BasePrice, Discount,
+                TotalPrice, IsCancelled, CancellationDate, MembershipPlanID, MemberID, member, plan, payment);
+        }
+
+        public  bool Cancel()
+        {
+            if (Mode != enMode.Update || this.IsCancelled)
+                return false;
+
+            this.IsCancelled = true;
+            this.CancellationDate = DateTime.Now;
+            return _UpdateMembership();
+        }
+
+        public bool Delete()
+        { 
+            return clsMembershipsData.DeleteMembership(this.MembershipID);
         }
 
         public static DataTable GetAllMemberships()
@@ -162,5 +242,17 @@ namespace GymBusinessLayer
         {
             return clsMembershipsData.GetTotalExpiredMembershipsCount();
         }
+
+        public static int GetTotalExpiredSoonMembershipsCount()
+        {
+            return clsMembershipsData.GetExpiringSoonMembersCount();
+        }
+
+        public static bool IsActiveMembershipExistsForPersonID(int PersonID)
+        {
+            return clsMembershipsData.IsActiveMembershipExistsForPersonID(PersonID);
+        }
+
+        
     }
 }

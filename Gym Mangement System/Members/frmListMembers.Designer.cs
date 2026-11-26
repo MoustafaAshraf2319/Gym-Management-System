@@ -1,4 +1,4 @@
-﻿namespace Gym_Mangement_System.Members
+﻿namespace Gym_Management_System.Members
 {
     partial class frmListMembers
     {
@@ -155,7 +155,7 @@
             // 
             // showMemberInfoToolStripMenuItem
             // 
-            this.showMemberInfoToolStripMenuItem.Image = global::Gym_Mangement_System.Properties.Resources.PersonDetails_32;
+            this.showMemberInfoToolStripMenuItem.Image = global::Gym_Management_System.Properties.Resources.PersonDetails_32;
             this.showMemberInfoToolStripMenuItem.Name = "showMemberInfoToolStripMenuItem";
             this.showMemberInfoToolStripMenuItem.Size = new System.Drawing.Size(228, 26);
             this.showMemberInfoToolStripMenuItem.Text = "Show Member Details";
@@ -168,7 +168,7 @@
             // 
             // editMemberToolStripMenuItem
             // 
-            this.editMemberToolStripMenuItem.Image = global::Gym_Mangement_System.Properties.Resources.edit_32;
+            this.editMemberToolStripMenuItem.Image = global::Gym_Management_System.Properties.Resources.edit_32;
             this.editMemberToolStripMenuItem.Name = "editMemberToolStripMenuItem";
             this.editMemberToolStripMenuItem.Size = new System.Drawing.Size(228, 26);
             this.editMemberToolStripMenuItem.Text = "Edit ";
@@ -176,7 +176,7 @@
             // 
             // deleteMemberToolStripMenuItem
             // 
-            this.deleteMemberToolStripMenuItem.Image = global::Gym_Mangement_System.Properties.Resources.Delete_32;
+            this.deleteMemberToolStripMenuItem.Image = global::Gym_Management_System.Properties.Resources.Delete_32;
             this.deleteMemberToolStripMenuItem.Name = "deleteMemberToolStripMenuItem";
             this.deleteMemberToolStripMenuItem.Size = new System.Drawing.Size(228, 26);
             this.deleteMemberToolStripMenuItem.Text = "Delete ";
@@ -186,7 +186,7 @@
             // 
             this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClose.Image = global::Gym_Mangement_System.Properties.Resources.Close_32;
+            this.btnClose.Image = global::Gym_Management_System.Properties.Resources.Close_32;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnClose.Location = new System.Drawing.Point(1152, 682);
             this.btnClose.Name = "btnClose";
@@ -198,7 +198,7 @@
             // pbPersonImage
             // 
             this.pbPersonImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pbPersonImage.Image = global::Gym_Mangement_System.Properties.Resources.People_400;
+            this.pbPersonImage.Image = global::Gym_Management_System.Properties.Resources.People_400;
             this.pbPersonImage.InitialImage = null;
             this.pbPersonImage.Location = new System.Drawing.Point(538, 14);
             this.pbPersonImage.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);

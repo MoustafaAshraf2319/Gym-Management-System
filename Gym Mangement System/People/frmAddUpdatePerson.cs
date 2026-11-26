@@ -1,4 +1,4 @@
-﻿using Gym_Mangement_System.Properties;
+﻿using Gym_Management_System.Properties;
 using GymBusinessLayer;
 using System;
 using System.Collections.Generic;
@@ -11,10 +11,13 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
 
-namespace Gym_Mangement_System.Members
+namespace Gym_Management_System.Members
 {
     public partial class frmAddUpdatePerson : Form
     {
+        public delegate void DataBackEventHandler(object sender, int PersonID);
+        public event DataBackEventHandler DataBack;
+
         private clsPerson _Person;
         private int _PersonID = -1;
         public enum enMode { AddNew=0, Update=1}
@@ -152,7 +155,11 @@ namespace Gym_Mangement_System.Members
 
             if (_Person.Save())
             {
+                lblPersonID.Text = _Person.PersonID.ToString();
+                _Mode = enMode.Update;
+                lblTitle.Text = "Update Person";
                 MessageBox.Show("Data Saved Successfully", "Success",MessageBoxButtons.OK, MessageBoxIcon.Information);
+                DataBack?.Invoke(this, _Person.PersonID);
             }
             else
             {

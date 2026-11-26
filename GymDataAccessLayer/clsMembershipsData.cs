@@ -60,7 +60,8 @@ namespace GymDataAccessLayer
         {
             bool isFound = false;
 
-            string query = "SELECT TOP 1 * FROM Memberships WHERE MemberID = @MemberID ORDER BY MembershipID DESC";
+            string query = @"SELECT TOP 1 * FROM Memberships WHERE MemberID = @MemberID
+                            ORDER BY StartDate DESC";
 
             try
             {
@@ -222,6 +223,29 @@ namespace GymDataAccessLayer
             return (rowsAffected > 0);
         }
 
+        public static bool DeleteMembership(int MembershipID)
+        {
+            int rowsAffected = 0;
+            string query = "Delete from Memberships where MembershipID = @MembershipID";
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                using (SqlCommand command = new SqlCommand(query,connection))
+                {
+                    command.Parameters.AddWithValue("@MembershipID", MembershipID);
+                    connection.Open();
+                    rowsAffected = command.ExecuteNonQuery();
+                }
+            }
+            catch (Exception ex)
+            {
+                clsEventLog.LogException(ex);
+                return false;
+            }
+
+            return rowsAffected > 0;
+        }
+
         public static int GetTotalActiveMembershipsCount()
         {
             int count = 0;
@@ -257,7 +281,7 @@ namespace GymDataAccessLayer
             int count = 0;
 
             string query = @"SELECT COUNT(*) FROM Memberships 
-                         WHERE IsCancelled = 1 AND EndDate < CAST(GETDATE() AS DATE);";
+                         WHERE IsCancelled = 1 Or EndDate < CAST(GETDATE() AS DATE);";
 
             try
             {
@@ -281,5 +305,68 @@ namespace GymDataAccessLayer
 
             return count;
         }
+
+        public static int GetExpiringSoonMembersCount(int daysThreshold = 7)
+        {
+            int count = 0;
+
+            string query = @"SELECT COUNT(DISTINCT m.MemberID) FROM Memberships m WHERE m.IsCancelled = 0
+                            AND CAST(m.ExpirationDate AS DATE) >= CAST(GETDATE() AS DATE)
+                            AND CAST(m.ExpirationDate AS DATE) <= DATEADD(day, @DaysThreshold,
+                            CAST(GETDATE() AS DATE));";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.Add("@DaysThreshold", SqlDbType.Int).Value = daysThreshold;
+
+                    connection.Open();
+                    object result = command.ExecuteScalar();
+
+                    if (result != null && int.TryParse(result.ToString(), out int parsedCount))
+                    {
+                        count = parsedCount;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                clsEventLog.LogException(ex);
+            }
+
+            return count;
+        }
+
+        public static bool IsActiveMembershipExistsForPersonID(int PersonID)
+        {
+            bool isFound = false;
+
+            string query = @"SELECT Found = 1 FROM Memberships m inner join Members mb on m.MemberID 
+                            = mb.MemberID inner join People p on mb.PersonID = p.PersonID 
+                            WHERE p.PersonID = @PersonID";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@PersonID", PersonID);
+
+                    connection.Open();
+
+                    object result = command.ExecuteScalar();
+                    isFound = (result != null);
+                }
+            }
+            catch (Exception ex)
+            {
+                clsEventLog.LogException(ex);
+                isFound = false;
+            }
+            return isFound;
+        }
+       
     }
 }

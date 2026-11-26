@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Gym_Mangement_System.Memberships
+namespace Gym_Management_System.Memberships
 {
     public partial class frmListMemberships : Form
     {
@@ -28,24 +28,24 @@ namespace Gym_Mangement_System.Memberships
             if (dgvMemberships.Rows.Count > 0)
             {
                 dgvMemberships.Columns[0].HeaderText = "Membership ID";
-                dgvMemberships.Columns[0].Width = 120;
+                dgvMemberships.Columns[0].Width = 150;
 
                 dgvMemberships.Columns[1].HeaderText = "Member ID";
                 dgvMemberships.Columns[1].Width = 120;
 
                 dgvMemberships.Columns[2].HeaderText = "Full Name";
-                dgvMemberships.Columns[2].Width = 300;
+                dgvMemberships.Columns[2].Width = 200;
 
-                dgvMemberships.Columns[3].HeaderText = "Start Date";
-                dgvMemberships.Columns[3].Width = 120;
+                dgvMemberships.Columns[3].HeaderText = "Membership Plan";
+                dgvMemberships.Columns[3].Width = 160;
 
-                dgvMemberships.Columns[4].HeaderText = "Expiration Date";
-                dgvMemberships.Columns[4].Width = 160;
+                dgvMemberships.Columns[4].HeaderText = "Start Date";
+                dgvMemberships.Columns[4].Width = 120;
 
-                dgvMemberships.Columns[5].HeaderText = "Membership Plan";
-                dgvMemberships.Columns[5].Width = 160;
+                dgvMemberships.Columns[5].HeaderText = "Expiration Date";
+                dgvMemberships.Columns[5].Width = 160;               
 
-                dgvMemberships.Columns[6].HeaderText = "Is Cancelled";
+                dgvMemberships.Columns[6].HeaderText = "Status";
                 dgvMemberships.Columns[6].Width = 120;
 
             }
@@ -96,5 +96,86 @@ namespace Gym_Mangement_System.Memberships
 
             lblRecordsCount.Text = dgvMemberships.Rows.Count.ToString();
         }
+
+        private void btnAddNewMembership_Click(object sender, EventArgs e)
+        {
+            frmAddUpdateMembership addMembership = new frmAddUpdateMembership();
+            addMembership.ShowDialog();
+            frmListMemberships_Load(null,null);
+        }
+
+        private void showMembershipDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmShowMembershipDetails frm = new frmShowMembershipDetails((int)dgvMemberships.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
+            frmListMemberships_Load(null, null);
+        }
+
+        private void addNewMembershipToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddUpdateMembership addMembership = new frmAddUpdateMembership();
+            addMembership.ShowDialog();
+            frmListMemberships_Load(null, null);
+        }
+
+        private void editToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddUpdateMembership addMembership = new frmAddUpdateMembership((int)dgvMemberships.CurrentRow.Cells[0].Value);
+            addMembership.ShowDialog();
+            frmListMemberships_Load(null, null);
+        }
+
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are you sure you want to delete this membership", "Confirm",
+                MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.Cancel)
+                return;
+            clsMembership Membership = clsMembership.Find((int)dgvMemberships.CurrentRow.Cells[0].Value);
+            if (Membership != null)
+            {
+                if (Membership.Delete())
+                {
+                    MessageBox.Show("Membership Deleted Successfully.", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    frmListMemberships_Load(null, null);
+                }
+                else
+                {
+                    MessageBox.Show("Could not delete application, other data depends on it.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Could not find this membership", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void cancelToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are you sure do want to Cancel this membership ?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+                return;
+
+            int MembershipID = (int)dgvMemberships.CurrentRow.Cells[0].Value;
+
+            clsMembership _Membership = clsMembership.Find(MembershipID);
+
+            if (_Membership != null)
+            {
+                if (_Membership.Cancel())
+                {
+                    MessageBox.Show("Membership Cancelled Successfully.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    frmListMemberships_Load(null, null);
+                }
+                else
+                {
+                    MessageBox.Show("Could not cancel membership.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Failed to find this membership.", "Fail", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+        }       
+        
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace Gym_Mangement_System.Expenses
+﻿namespace Gym_Management_System.Expenses
 {
     partial class frmListExpenses
     {

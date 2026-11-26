@@ -1,4 +1,4 @@
-﻿namespace Gym_Mangement_System.Members
+﻿namespace Gym_Management_System.Members
 {
     partial class frmPersonInfo
     {
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.ctrlPersonCard1 = new Gym_Mangement_System.Members.ctrlPersonCard();
+            this.ctrlPersonCard1 = new Gym_Management_System.Members.ctrlPersonCard();
             this.SuspendLayout();
             // 
             // ctrlPersonCard1

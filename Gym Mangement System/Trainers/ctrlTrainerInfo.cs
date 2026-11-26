@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Gym_Mangement_System.Trainers
+namespace Gym_Management_System.Trainers
 {
     public partial class ctrlTrainerInfo : UserControl
     {

@@ -43,7 +43,10 @@
   <ItemGroup>
     <Compile Include="clsMember.cs" />
     <Compile Include="clsMembership.cs" />
+    <Compile Include="clsMembershipPlan.cs" />
+    <Compile Include="clsPayment.cs" />
     <Compile Include="clsPerson.cs" />
+    <Compile Include="clsTrainer.cs" />
     <Compile Include="clsUtil.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
