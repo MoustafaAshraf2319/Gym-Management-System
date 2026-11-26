@@ -14,7 +14,7 @@ namespace Gym_Management_System.Memberships
 {
     public partial class frmAddUpdateMembership : Form
     {
-        public enum enMode { AddNew =0, Update = 1 }
+        public enum enMode { AddNew = 0, Update = 1 }
         private enMode _Mode;
 
         private clsMembershipPlan _SelectedPlan;
@@ -199,9 +199,7 @@ namespace Gym_Management_System.Memberships
         private void btnSave_Click(object sender, EventArgs e)
         {
             if(!this.ValidateChildren())
-                return;
-
-            
+                return;            
 
             if (_Mode == enMode.AddNew)
             {
@@ -218,6 +216,7 @@ namespace Gym_Management_System.Memberships
             {
                 _Membership.IsCancelled = !chkIsActive.Checked;
             }
+            _Membership.CreatedByUserID = clsGlobal.CurrentUser.UserID;
 
             if (_Membership.Save())
             {

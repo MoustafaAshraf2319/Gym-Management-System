@@ -12,9 +12,16 @@ namespace Gym_Management_System.Users
 {
     public partial class frmUserInfo : Form
     {
-        public frmUserInfo()
+        private int _UserID = -1;
+        public frmUserInfo(int UserID)
         {
             InitializeComponent();
+            _UserID = UserID;
+        }
+
+        private void frmUserInfo_Load(object sender, EventArgs e)
+        {
+            ctrlUserCard1.LoadData(_UserID);
         }
     }
 }

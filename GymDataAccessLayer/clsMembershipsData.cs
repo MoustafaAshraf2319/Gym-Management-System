@@ -12,7 +12,8 @@ namespace GymDataAccessLayer
     {
         public static bool GetMembershipInfoByMembershipID(int MembershipID, ref DateTime StartDate,
             ref DateTime ExpirationDate, ref decimal BasePrice, ref decimal Discount, ref decimal TotalPrice,
-            ref bool IsCancelled, ref DateTime CancellationDate, ref int MembershipPlanID, ref int MemberID)
+            ref bool IsCancelled, ref DateTime CancellationDate, ref int MembershipPlanID, ref int MemberID,
+            ref int CreatedByUserID)
         {
             bool isFound = false;
 
@@ -41,6 +42,7 @@ namespace GymDataAccessLayer
                             : DateTime.MinValue;
                             MembershipPlanID = (int)reader["MembershipPlanID"];
                             MemberID = (int)reader["MemberID"];
+                            CreatedByUserID = (int)reader["CreatedByUserID"];
                         }
                     }
                 }
@@ -54,9 +56,10 @@ namespace GymDataAccessLayer
             return isFound;
         }
 
-        public static bool GetMembershipInfoByMemberID(int MemberID, ref int MembershipID, ref DateTime StartDate,
-         ref DateTime ExpirationDate, ref decimal BasePrice, ref decimal Discount, ref decimal TotalPrice,
-         ref bool IsCancelled, ref DateTime CancellationDate, ref int MembershipPlanID)
+        public static bool GetMembershipInfoByMemberID(int MemberID, ref int MembershipID,
+            ref DateTime StartDate, ref DateTime ExpirationDate, ref decimal BasePrice, ref decimal Discount,
+            ref decimal TotalPrice, ref bool IsCancelled, ref DateTime CancellationDate,
+            ref int MembershipPlanID, ref int CreatedByUserID)
         {
             bool isFound = false;
 
@@ -84,9 +87,9 @@ namespace GymDataAccessLayer
                             TotalPrice = (decimal)reader["TotalPrice"];
                             IsCancelled = (bool)reader["IsCancelled"];
                             CancellationDate = reader["CancellationDate"] != DBNull.Value
-                                ? (DateTime)reader["CancellationDate"]
-                                : DateTime.MinValue;
+                                ? (DateTime)reader["CancellationDate"] : DateTime.MinValue;
                             MembershipPlanID = (int)reader["MembershipPlanID"];
+                            CreatedByUserID = (int)reader["CreatedByUserID"];
                         }
                     }
                 }
@@ -131,14 +134,14 @@ namespace GymDataAccessLayer
 
         public static int AddNewMembership(DateTime StartDate, DateTime ExpirationDate, decimal BasePrice,
             decimal Discount, decimal TotalPrice, bool IsCancelled, DateTime CancellationDate,
-            int MembershipPlanID, int MemberID)
+            int MembershipPlanID, int MemberID, int CreatedByUserID)
         {
             int MembershipID = -1;
 
             string query = @"INSERT INTO Memberships 
-                         (StartDate, EndDate, BasePrice, Discount, TotalPrice, IsCancelled, CancellationDate, MembershipPlanID, MemberID)
+                         (StartDate, EndDate, BasePrice, Discount, TotalPrice, IsCancelled, CancellationDate, MembershipPlanID, MemberID, CreatedByUserID)
                          VALUES 
-                         (@StartDate, @EndDate, @BasePrice, @Discount, @TotalPrice, @IsCancelled, @CancellationDate, @MembershipPlanID, @MemberID);
+                         (@StartDate, @EndDate, @BasePrice, @Discount, @TotalPrice, @IsCancelled, @CancellationDate, @MembershipPlanID, @MemberID, @CreatedByUserID);
                          SELECT SCOPE_IDENTITY();";
 
             try
@@ -156,6 +159,7 @@ namespace GymDataAccessLayer
                         (!IsCancelled || CancellationDate == DateTime.MinValue) ? DBNull.Value : (object)CancellationDate);
                     command.Parameters.AddWithValue("@MembershipPlanID", MembershipPlanID);
                     command.Parameters.AddWithValue("@MemberID", MemberID);
+                    command.Parameters.AddWithValue("@CreatedByUserID", CreatedByUserID);
 
                     connection.Open();
 
@@ -177,7 +181,7 @@ namespace GymDataAccessLayer
 
         public static bool UpdateMembership(int MembershipID, DateTime StartDate, DateTime ExpirationDate,
             decimal BasePrice, decimal Discount, decimal TotalPrice, bool IsCancelled,
-            DateTime CancellationDate, int MembershipPlanID, int MemberID)
+            DateTime CancellationDate, int MembershipPlanID, int MemberID, int CreatedByUserID)
         {
             int rowsAffected = 0;
 
@@ -191,6 +195,7 @@ namespace GymDataAccessLayer
                              CancellationDate = @CancellationDate,
                              MembershipPlanID = @MembershipPlanID,
                              MemberID = @MemberID
+                             CreatedByUserID = @CreatedByUserID
                          WHERE MembershipID = @MembershipID";
 
             try
@@ -209,6 +214,7 @@ namespace GymDataAccessLayer
                         (!IsCancelled || CancellationDate == DateTime.MinValue) ? DBNull.Value : (object)CancellationDate);
                     command.Parameters.AddWithValue("@MembershipPlanID", MembershipPlanID);
                     command.Parameters.AddWithValue("@MemberID", MemberID);
+                    command.Parameters.AddWithValue("@CreatedByUserID", CreatedByUserID);
 
                     connection.Open();
                     rowsAffected = command.ExecuteNonQuery();
@@ -281,7 +287,7 @@ namespace GymDataAccessLayer
             int count = 0;
 
             string query = @"SELECT COUNT(*) FROM Memberships 
-                         WHERE IsCancelled = 1 Or EndDate < CAST(GETDATE() AS DATE);";
+                         WHERE EndDate < CAST(GETDATE() AS DATE);";
 
             try
             {

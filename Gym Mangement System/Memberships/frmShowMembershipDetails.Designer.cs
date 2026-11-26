@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.ctrlPersonCard1 = new Gym_Management_System.Members.ctrlPersonCard();
             this.label1 = new System.Windows.Forms.Label();
             this.lblMembershipID = new System.Windows.Forms.Label();
             this.lblMemberID = new System.Windows.Forms.Label();
@@ -45,17 +44,10 @@
             this.label8 = new System.Windows.Forms.Label();
             this.lleditMembership = new System.Windows.Forms.LinkLabel();
             this.btnClose = new System.Windows.Forms.Button();
+            this.lblCreatedBy = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.ctrlPersonCard1 = new Gym_Management_System.Members.ctrlPersonCard();
             this.SuspendLayout();
-            // 
-            // ctrlPersonCard1
-            // 
-            this.ctrlPersonCard1.BackColor = System.Drawing.Color.White;
-            this.ctrlPersonCard1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ctrlPersonCard1.Location = new System.Drawing.Point(1, 0);
-            this.ctrlPersonCard1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.ctrlPersonCard1.Name = "ctrlPersonCard1";
-            this.ctrlPersonCard1.Size = new System.Drawing.Size(904, 237);
-            this.ctrlPersonCard1.TabIndex = 0;
             // 
             // label1
             // 
@@ -141,7 +133,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(385, 284);
+            this.label7.Location = new System.Drawing.Point(385, 282);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(155, 25);
             this.label7.TabIndex = 9;
@@ -159,7 +151,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(385, 326);
+            this.label6.Location = new System.Drawing.Point(385, 322);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(79, 25);
             this.label6.TabIndex = 11;
@@ -207,12 +199,42 @@
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = true;
             // 
+            // lblCreatedBy
+            // 
+            this.lblCreatedBy.AutoSize = true;
+            this.lblCreatedBy.Location = new System.Drawing.Point(587, 363);
+            this.lblCreatedBy.Name = "lblCreatedBy";
+            this.lblCreatedBy.Size = new System.Drawing.Size(23, 25);
+            this.lblCreatedBy.TabIndex = 115;
+            this.lblCreatedBy.Text = "?";
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Location = new System.Drawing.Point(385, 362);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(196, 25);
+            this.label9.TabIndex = 114;
+            this.label9.Text = "Created By User ID  :";
+            // 
+            // ctrlPersonCard1
+            // 
+            this.ctrlPersonCard1.BackColor = System.Drawing.Color.White;
+            this.ctrlPersonCard1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ctrlPersonCard1.Location = new System.Drawing.Point(1, 0);
+            this.ctrlPersonCard1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.ctrlPersonCard1.Name = "ctrlPersonCard1";
+            this.ctrlPersonCard1.Size = new System.Drawing.Size(904, 237);
+            this.ctrlPersonCard1.TabIndex = 0;
+            // 
             // frmShowMembershipDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(901, 410);
+            this.ClientSize = new System.Drawing.Size(901, 417);
+            this.Controls.Add(this.lblCreatedBy);
+            this.Controls.Add(this.label9);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.lleditMembership);
             this.Controls.Add(this.lblPlanName);
@@ -259,5 +281,7 @@
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.LinkLabel lleditMembership;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Label lblCreatedBy;
+        private System.Windows.Forms.Label label9;
     }
 }

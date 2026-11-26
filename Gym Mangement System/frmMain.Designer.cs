@@ -32,10 +32,10 @@
             this.membersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.membershipsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.trainersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.attendaceToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.usersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.attendanceToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.paymentsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.reportsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.reportsToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.expensesToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.reportsToolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
             this.label1 = new System.Windows.Forms.Label();
             this.lblTotalMembers = new System.Windows.Forms.Label();
@@ -61,10 +61,10 @@
             this.membersToolStripMenuItem,
             this.membershipsToolStripMenuItem,
             this.trainersToolStripMenuItem,
-            this.attendaceToolStripMenuItem,
+            this.usersToolStripMenuItem,
+            this.attendanceToolStripMenuItem,
             this.paymentsToolStripMenuItem,
-            this.reportsToolStripMenuItem,
-            this.reportsToolStripMenuItem1,
+            this.expensesToolStripMenuItem1,
             this.reportsToolStripMenuItem2});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
@@ -92,29 +92,30 @@
             this.trainersToolStripMenuItem.Size = new System.Drawing.Size(145, 49);
             this.trainersToolStripMenuItem.Text = "Trainers";
             // 
-            // attendaceToolStripMenuItem
+            // usersToolStripMenuItem
             // 
-            this.attendaceToolStripMenuItem.Name = "attendaceToolStripMenuItem";
-            this.attendaceToolStripMenuItem.Size = new System.Drawing.Size(113, 49);
-            this.attendaceToolStripMenuItem.Text = "Users";
+            this.usersToolStripMenuItem.Name = "usersToolStripMenuItem";
+            this.usersToolStripMenuItem.Size = new System.Drawing.Size(113, 49);
+            this.usersToolStripMenuItem.Text = "Users";
+            this.usersToolStripMenuItem.Click += new System.EventHandler(this.usersToolStripMenuItem_Click);
+            // 
+            // attendanceToolStripMenuItem
+            // 
+            this.attendanceToolStripMenuItem.Name = "attendanceToolStripMenuItem";
+            this.attendanceToolStripMenuItem.Size = new System.Drawing.Size(200, 49);
+            this.attendanceToolStripMenuItem.Text = "Attendance";
             // 
             // paymentsToolStripMenuItem
             // 
             this.paymentsToolStripMenuItem.Name = "paymentsToolStripMenuItem";
-            this.paymentsToolStripMenuItem.Size = new System.Drawing.Size(200, 49);
-            this.paymentsToolStripMenuItem.Text = "Attendance";
+            this.paymentsToolStripMenuItem.Size = new System.Drawing.Size(173, 49);
+            this.paymentsToolStripMenuItem.Text = "Payments";
             // 
-            // reportsToolStripMenuItem
+            // expensesToolStripMenuItem1
             // 
-            this.reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
-            this.reportsToolStripMenuItem.Size = new System.Drawing.Size(173, 49);
-            this.reportsToolStripMenuItem.Text = "Payments";
-            // 
-            // reportsToolStripMenuItem1
-            // 
-            this.reportsToolStripMenuItem1.Name = "reportsToolStripMenuItem1";
-            this.reportsToolStripMenuItem1.Size = new System.Drawing.Size(166, 49);
-            this.reportsToolStripMenuItem1.Text = "Expenses";
+            this.expensesToolStripMenuItem1.Name = "expensesToolStripMenuItem1";
+            this.expensesToolStripMenuItem1.Size = new System.Drawing.Size(166, 49);
+            this.expensesToolStripMenuItem1.Text = "Expenses";
             // 
             // reportsToolStripMenuItem2
             // 
@@ -288,9 +289,9 @@
         private System.Windows.Forms.ToolStripMenuItem membersToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem membershipsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem trainersToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem attendaceToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem usersToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem attendanceToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem paymentsToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem reportsToolStripMenuItem;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label lblTotalMembers;
@@ -302,7 +303,7 @@
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.ToolStripMenuItem reportsToolStripMenuItem1;
+        private System.Windows.Forms.ToolStripMenuItem expensesToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem reportsToolStripMenuItem2;
     }
 }

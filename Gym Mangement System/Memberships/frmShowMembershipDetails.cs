@@ -39,7 +39,7 @@ namespace Gym_Management_System.Memberships
             lblExpirationDate.Text = _Membership.ExpirationDate.ToShortDateString();
             lblStatus.Text = _Membership.IsCancelled ? "Cancelled" :
                 (_Membership.ExpirationDate < DateTime.Now ? "Expired" : "Active");
-
+            lblCreatedBy.Text = _Membership.CreatedByUserID.ToString();
         }
 
         private void frmShowMembershipDetails_Load(object sender, EventArgs e)

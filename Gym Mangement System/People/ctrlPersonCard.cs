@@ -37,7 +37,7 @@ namespace Gym_Management_System.Members
             InitializeComponent();
         }
 
-        private void ResetPersonInfo()
+        public void ResetPersonInfo()
         {
             _Person = null;
             _Member = null;

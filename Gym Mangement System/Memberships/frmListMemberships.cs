@@ -48,6 +48,9 @@ namespace Gym_Management_System.Memberships
                 dgvMemberships.Columns[6].HeaderText = "Status";
                 dgvMemberships.Columns[6].Width = 120;
 
+                dgvMemberships.Columns[7].HeaderText = "Created By User ID";
+                dgvMemberships.Columns[7].Width = 170;
+
             }
         }
 

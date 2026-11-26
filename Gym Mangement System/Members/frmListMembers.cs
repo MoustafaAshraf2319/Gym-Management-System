@@ -18,12 +18,6 @@ namespace Gym_Management_System.Members
         {
             InitializeComponent();
         }
-        private void _RefreshPeopleList()
-        {
-            _dtAllMembers = clsPerson.GetAllPeople();
-            dgvMembers.DataSource = _dtAllMembers;
-            lblRecordsCount.Text = dgvMembers.Rows.Count.ToString();
-        }
 
         private void frmListMembers_Load(object sender, EventArgs e)
         {
@@ -94,8 +88,6 @@ namespace Gym_Management_System.Members
 
             lblRecordsCount.Text = dgvMembers.Rows.Count.ToString();
         }
-
-        
 
         private void deleteMemberToolStripMenuItem_Click(object sender, EventArgs e)
         {

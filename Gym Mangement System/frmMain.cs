@@ -1,5 +1,7 @@
-﻿using Gym_Management_System.Members;
+﻿using Gym_Management_System.Login;
+using Gym_Management_System.Members;
 using Gym_Management_System.Memberships;
+using Gym_Management_System.Users;
 using GymBusinessLayer;
 using System;
 using System.Collections.Generic;
@@ -15,9 +17,11 @@ namespace Gym_Management_System
 {
     public partial class frmMain : Form
     {
-        public frmMain()
+        frmLogin _frmLogin;
+        public frmMain(frmLogin frm)
         {
             InitializeComponent();
+            _frmLogin = frm;
         }
 
         private void _RefreshMainForm()
@@ -46,6 +50,11 @@ namespace Gym_Management_System
             _RefreshMainForm();
         }
 
-        
+        private void usersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmListUsers listUsers = new frmListUsers();
+            listUsers.ShowDialog();
+            _RefreshMainForm();
+        }
     }
 }
