@@ -6,7 +6,7 @@ namespace GymDataAccessLayer
 {
     public class clsUserData
     {
-        public static bool GetUserInfoByUserID(int UserID, ref string Username, ref string Password, ref int PersonID)
+        public static bool GetUserInfoByUserID(int UserID, ref string Username, ref string Password, ref int PersonID, ref bool IsActive)
         {
             bool isFound = false;
 
@@ -30,7 +30,8 @@ namespace GymDataAccessLayer
                             Username = (string)reader["Username"];
                             Password = (string)reader["Password"];
                             PersonID = (int)reader["PersonID"];
-                                                   }
+                            IsActive = (bool)reader["IsActive"];
+                        }
                     }
                 }
             }
@@ -43,7 +44,7 @@ namespace GymDataAccessLayer
             return isFound;
         }
 
-        public static bool GetUserInfoByPersonID(int PersonID, ref string Username, ref string Password, ref int UserID)
+        public static bool GetUserInfoByPersonID(int PersonID, ref string Username, ref string Password, ref int UserID, ref bool IsActive)
         {
             bool isFound = false;
 
@@ -67,6 +68,7 @@ namespace GymDataAccessLayer
                             Username = (string)reader["Username"];
                             Password = (string)reader["Password"];
                             UserID = (int)reader["UserID"];
+                            IsActive = (bool)reader["IsActive"];
                         }
                     }
                 }
@@ -80,18 +82,17 @@ namespace GymDataAccessLayer
             return isFound;
         }
 
-        public static bool GetUserInfoByUsernameAndPassword(string UserName, string Password, ref int UserID, ref int PersonID)
+        public static bool GetUserInfoByUsername(string UserName, ref int UserID, ref string Password, ref int PersonID, ref bool IsActive)
         {
             bool isFound = false;
 
-            string query = "SELECT * FROM Users WHERE Username = @Username AND Password = @Password;";
+            string query = "SELECT * FROM Users WHERE Username = @Username;";
 
             using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
                     command.Parameters.AddWithValue("@Username", UserName);
-                    command.Parameters.AddWithValue("@Password", Password);
 
                     try
                     {
@@ -103,7 +104,9 @@ namespace GymDataAccessLayer
                                 isFound = true;
 
                                 UserID = (int)reader["UserID"];
+                                Password = (string)reader["Password"];
                                 PersonID = (int)reader["PersonID"];
+                                IsActive = (bool)reader["IsActive"];
                             }
                         }
                     }
@@ -118,12 +121,12 @@ namespace GymDataAccessLayer
             return isFound;
         }
 
-        public static int AddNewUser(string Username, string Password, int PersonID)
+        public static int AddNewUser(string Username, string Password, int PersonID, bool IsActive)
         {
             int UserID = -1;
 
-            string query = @"INSERT INTO Users (Username, Password, PersonID)
-                             VALUES (@Username, @Password, @PersonID);
+            string query = @"INSERT INTO Users (Username, Password, PersonID, IsActive)
+                             VALUES (@Username, @Password, @PersonID, @IsActive);
                              SELECT SCOPE_IDENTITY();";
 
             try
@@ -134,6 +137,7 @@ namespace GymDataAccessLayer
                     command.Parameters.AddWithValue("@PersonID", PersonID);
                     command.Parameters.AddWithValue("@Username", Username);
                     command.Parameters.AddWithValue("@Password", Password);
+                    command.Parameters.AddWithValue("@IsActive", IsActive);
                     connection.Open();
 
                     object result = command.ExecuteScalar();
@@ -152,13 +156,14 @@ namespace GymDataAccessLayer
             return UserID;
         }
 
-        public static bool UpdateUser(int UserID, string Username,  int PersonID)
+        public static bool UpdateUser(int UserID, string Username,  int PersonID, bool IsActive)
         {
             int rowsAffected = 0;
 
             string query = @"UPDATE Users  
                      SET Username = @Username,
-                         PersonID = @PersonID                         
+                         PersonID = @PersonID,
+                         IsActive = @IsActive
                    WHERE UserID = @UserID";
 
             try
@@ -169,6 +174,7 @@ namespace GymDataAccessLayer
                     command.Parameters.AddWithValue("@UserID", UserID);
                     command.Parameters.AddWithValue("@PersonID", PersonID);
                     command.Parameters.AddWithValue("@Username", Username);
+                    command.Parameters.AddWithValue("@IsActive", IsActive);
 
                     connection.Open();
                     rowsAffected = command.ExecuteNonQuery();
@@ -354,5 +360,32 @@ namespace GymDataAccessLayer
             return (rowsAffected > 0);
         }
 
+        public static bool UpdateStatus(int UserID, bool IsActive)
+        {
+            int rowsAffected = 0;
+
+            string query = @"UPDATE Users SET IsActive = @IsActive where UserID = @UserID";
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@UserID", UserID);
+                    command.Parameters.AddWithValue("@IsActive", IsActive);
+                    try
+                    {
+                        connection.Open();
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                    catch (Exception ex)
+                    {
+                        clsEventLog.LogException(ex);
+                        return false;
+                    }
+                }
+            }
+
+            return (rowsAffected > 0);
+        }
     }
 }

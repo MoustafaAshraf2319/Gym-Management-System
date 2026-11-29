@@ -19,22 +19,26 @@ namespace GymBusinessLayer
         public string UserName { get; set; }
         public string Password { get; set; }
 
+        public bool IsActive { get; set; }
+
         public clsUser()
         {
             this.UserID = -1;
             this.PersonID = -1;
             this.UserName = "";
             this.Password = "";
+            this.IsActive = true;
             Mode = enMode.AddNew;
         }
 
-        private clsUser(int UserID, string Username, string Password, int PersonID)
+        private clsUser(int UserID, string Username, string Password, int PersonID, bool IsActive)
         {
             this.UserID = UserID;
             this.PersonID = PersonID;
             this.PersonInfo = clsPerson.Find(PersonID);
             this.UserName = Username;
             this.Password = Password;
+            this.IsActive = IsActive;
             Mode = enMode.Update;
         }
 
@@ -42,11 +46,12 @@ namespace GymBusinessLayer
         {
             int PersonID = -1;
             string UserName = "", Password = "";
+            bool IsActive = false;
 
-            bool IsFound = clsUserData.GetUserInfoByUserID(UserID, ref UserName, ref Password, ref PersonID);
+            bool IsFound = clsUserData.GetUserInfoByUserID(UserID, ref UserName, ref Password, ref PersonID, ref IsActive);
 
             if (IsFound)
-                return new clsUser(UserID,  UserName, Password, PersonID);
+                return new clsUser(UserID,  UserName, Password, PersonID, IsActive);
             else
                 return null;
         }
@@ -54,27 +59,26 @@ namespace GymBusinessLayer
         {
             int UserID = -1;
             string UserName = "", Password = "";
+            bool IsActive = false;
 
             bool IsFound = clsUserData.GetUserInfoByPersonID
-                                (PersonID, ref UserName, ref Password, ref UserID);
+                                (PersonID, ref UserName, ref Password, ref UserID, ref IsActive);
 
             if (IsFound)
-                //we return new object of that User with the right data
-                return new clsUser(UserID, UserName, Password, UserID);
+                return new clsUser(UserID, UserName, Password, UserID, IsActive);
             else
                 return null;
         }
-        public static clsUser FindByUsernameAndPassword(string UserName, string Password)
+        public static clsUser FindByUsername(string UserName)
         {
-            string HashedPassword = clsUtil.ComputeHash(Password);
-            int UserID = -1;
-            int PersonID = -1;
+            int UserID = -1, PersonID = -1;
+            bool IsActive = false;
+            string Password = "";
 
-            bool IsFound = clsUserData.GetUserInfoByUsernameAndPassword(UserName, HashedPassword, ref UserID, ref PersonID);
+            bool IsFound = clsUserData.GetUserInfoByUsername(UserName, ref UserID, ref Password, ref PersonID, ref IsActive);
 
             if (IsFound)
-                //we return new object of that User with the right data
-                return new clsUser(UserID, UserName, HashedPassword, PersonID);
+                return new clsUser(UserID, UserName, Password, PersonID, IsActive);
             else
                 return null;
         }
@@ -82,13 +86,13 @@ namespace GymBusinessLayer
         private bool _AddNewUser()
         {
             this.Password = clsUtil.ComputeHash(this.Password);
-            this.UserID = clsUserData.AddNewUser(this.UserName, this.Password, this.PersonID);
+            this.UserID = clsUserData.AddNewUser(this.UserName, this.Password, this.PersonID, this.IsActive);
             return (this.UserID != -1);
         }
 
         private bool _UpdateUser()
         {
-            return clsUserData.UpdateUser(this.UserID, this.UserName ,this.PersonID);
+            return clsUserData.UpdateUser(this.UserID, this.UserName ,this.PersonID, this.IsActive);
         }
 
         public bool Save()
@@ -143,6 +147,29 @@ namespace GymBusinessLayer
         public bool IsPasswordCorrect(string Password)
         {
             return clsUtil.ComputeHash(Password) == this.Password;
+        }
+
+        public bool Activate()
+        {
+
+            if (clsUserData.UpdateStatus(this.UserID, true))
+            {
+                this.IsActive = true;
+                return true;
+            }
+            return false;
+        }
+
+        public bool DeActivate(int currentUserID)
+        {
+            if (this.UserID == currentUserID)
+                return false;
+            if (clsUserData.UpdateStatus(this.UserID, false))
+            {
+                this.IsActive = false;
+                return true;
+            }
+            return false;
         }
     }
 }
