@@ -39,6 +39,9 @@ namespace Gym_Management_System.Users
                 dgvUsers.Columns[3].HeaderText = "Phone";
                 dgvUsers.Columns[3].Width = 150;
 
+                dgvUsers.Columns[4].HeaderText = "Status";
+                dgvUsers.Columns[4].Width = 150;
+
             }
         }
 
@@ -139,6 +142,85 @@ namespace Gym_Management_System.Users
             frmAddUpdateUser frm = new frmAddUpdateUser();
             frm.ShowDialog();
             frmListUsers_Load(null, null);
+        }
+
+        private void ActivateToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            if (dgvUsers.CurrentRow == null)
+                return;
+
+            int userID = (int)dgvUsers.CurrentRow.Cells["UserID"].Value;
+            clsUser user = clsUser.FindByUserID(userID);
+            if (user == null)
+            {
+                MessageBox.Show("Failed to find User", "Fail", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (user.IsActive)
+            {
+                MessageBox.Show("This user is already active.", "Already Active",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            if (MessageBox.Show("Activate this user?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;           
+
+            if (user.Activate())
+            {
+                MessageBox.Show("Activation was successful.", "Success",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                frmListUsers_Load(null, null);
+            }
+            else
+            {
+                MessageBox.Show("Deactivation failed. The last active user cannot be deactivated.", "Fail",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void deActivateToolStripMenuItem2_Click(object sender, EventArgs e)
+        {
+            if (dgvUsers.CurrentRow == null)
+                return;
+
+            int userID = (int)dgvUsers.CurrentRow.Cells["UserID"].Value;
+            clsUser user = clsUser.FindByUserID(userID);
+            if (user == null)
+            {
+                MessageBox.Show("Failed to find User", "Fail", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (userID == clsGlobal.CurrentUser.UserID)
+            {
+                MessageBox.Show("You cannot deactivate your own account.", "Not Allowed",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!user.IsActive)
+            {
+                MessageBox.Show("This user is already Inactive.", "Already InActive",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            if (MessageBox.Show("Deactivate this user?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+
+            if (user.DeActivate(clsGlobal.CurrentUser.UserID))
+            {
+                MessageBox.Show("Deactivation was successful.", "Success",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                frmListUsers_Load(null, null);
+            }
+            else
+            {
+                MessageBox.Show("Deactivation failed. The last active user cannot be deactivated.", "Fail",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

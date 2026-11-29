@@ -38,16 +38,18 @@
             this.label1 = new System.Windows.Forms.Label();
             this.dgvUsers = new System.Windows.Forms.DataGridView();
             this.cmsUsers = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();
-            this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripSeparator();
-            this.btnClose = new System.Windows.Forms.Button();
-            this.pbPersonImage = new System.Windows.Forms.PictureBox();
             this.showDetailsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();
             this.addNewUserToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.editToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.changePasswordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.deActivateToolStripMenuItem = new System.Windows.Forms.ToolStripSeparator();
+            this.deActivateToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.deActivateToolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
             this.btnAddNewUser = new System.Windows.Forms.Button();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.pbPersonImage = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsers)).BeginInit();
             this.cmsUsers.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbPersonImage)).BeginInit();
@@ -155,46 +157,12 @@
             this.addNewUserToolStripMenuItem,
             this.editToolStripMenuItem,
             this.deleteToolStripMenuItem,
-            this.toolStripMenuItem2,
-            this.changePasswordToolStripMenuItem});
+            this.changePasswordToolStripMenuItem,
+            this.deActivateToolStripMenuItem,
+            this.deActivateToolStripMenuItem1,
+            this.deActivateToolStripMenuItem2});
             this.cmsUsers.Name = "contextMenuStrip1";
-            this.cmsUsers.Size = new System.Drawing.Size(241, 176);
-            // 
-            // toolStripMenuItem1
-            // 
-            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(237, 6);
-            // 
-            // toolStripMenuItem2
-            // 
-            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
-            this.toolStripMenuItem2.Size = new System.Drawing.Size(237, 6);
-            // 
-            // btnClose
-            // 
-            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClose.Image = global::Gym_Management_System.Properties.Resources.Close_32;
-            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(1146, 670);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(135, 36);
-            this.btnClose.TabIndex = 131;
-            this.btnClose.Text = "Close";
-            this.btnClose.UseVisualStyleBackColor = true;
-            // 
-            // pbPersonImage
-            // 
-            this.pbPersonImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pbPersonImage.Image = global::Gym_Management_System.Properties.Resources.People_400;
-            this.pbPersonImage.InitialImage = null;
-            this.pbPersonImage.Location = new System.Drawing.Point(532, 2);
-            this.pbPersonImage.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.pbPersonImage.Name = "pbPersonImage";
-            this.pbPersonImage.Size = new System.Drawing.Size(220, 189);
-            this.pbPersonImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pbPersonImage.TabIndex = 129;
-            this.pbPersonImage.TabStop = false;
+            this.cmsUsers.Size = new System.Drawing.Size(241, 240);
             // 
             // showDetailsToolStripMenuItem
             // 
@@ -203,6 +171,11 @@
             this.showDetailsToolStripMenuItem.Size = new System.Drawing.Size(240, 32);
             this.showDetailsToolStripMenuItem.Text = "Show Details";
             this.showDetailsToolStripMenuItem.Click += new System.EventHandler(this.showDetailsToolStripMenuItem_Click);
+            // 
+            // toolStripMenuItem1
+            // 
+            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(237, 6);
             // 
             // addNewUserToolStripMenuItem
             // 
@@ -236,6 +209,27 @@
             this.changePasswordToolStripMenuItem.Text = "Change Password";
             this.changePasswordToolStripMenuItem.Click += new System.EventHandler(this.changePasswordToolStripMenuItem_Click);
             // 
+            // deActivateToolStripMenuItem
+            // 
+            this.deActivateToolStripMenuItem.Name = "deActivateToolStripMenuItem";
+            this.deActivateToolStripMenuItem.Size = new System.Drawing.Size(237, 6);
+            // 
+            // deActivateToolStripMenuItem1
+            // 
+            this.deActivateToolStripMenuItem1.Image = global::Gym_Management_System.Properties.Resources.Passed;
+            this.deActivateToolStripMenuItem1.Name = "deActivateToolStripMenuItem1";
+            this.deActivateToolStripMenuItem1.Size = new System.Drawing.Size(240, 32);
+            this.deActivateToolStripMenuItem1.Text = "Activate";
+            this.deActivateToolStripMenuItem1.Click += new System.EventHandler(this.ActivateToolStripMenuItem1_Click);
+            // 
+            // deActivateToolStripMenuItem2
+            // 
+            this.deActivateToolStripMenuItem2.Image = global::Gym_Management_System.Properties.Resources.closeBlack32;
+            this.deActivateToolStripMenuItem2.Name = "deActivateToolStripMenuItem2";
+            this.deActivateToolStripMenuItem2.Size = new System.Drawing.Size(240, 32);
+            this.deActivateToolStripMenuItem2.Text = "DeActivate";
+            this.deActivateToolStripMenuItem2.Click += new System.EventHandler(this.deActivateToolStripMenuItem2_Click);
+            // 
             // btnAddNewUser
             // 
             this.btnAddNewUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -246,6 +240,32 @@
             this.btnAddNewUser.TabIndex = 132;
             this.btnAddNewUser.UseVisualStyleBackColor = true;
             this.btnAddNewUser.Click += new System.EventHandler(this.btnAddNewUser_Click);
+            // 
+            // btnClose
+            // 
+            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClose.Image = global::Gym_Management_System.Properties.Resources.Close_32;
+            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnClose.Location = new System.Drawing.Point(1146, 670);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(135, 36);
+            this.btnClose.TabIndex = 131;
+            this.btnClose.Text = "Close";
+            this.btnClose.UseVisualStyleBackColor = true;
+            // 
+            // pbPersonImage
+            // 
+            this.pbPersonImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pbPersonImage.Image = global::Gym_Management_System.Properties.Resources.People_400;
+            this.pbPersonImage.InitialImage = null;
+            this.pbPersonImage.Location = new System.Drawing.Point(532, 2);
+            this.pbPersonImage.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.pbPersonImage.Name = "pbPersonImage";
+            this.pbPersonImage.Size = new System.Drawing.Size(220, 189);
+            this.pbPersonImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbPersonImage.TabIndex = 129;
+            this.pbPersonImage.TabStop = false;
             // 
             // frmListUsers
             // 
@@ -293,8 +313,10 @@
         private System.Windows.Forms.ToolStripMenuItem addNewUserToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem editToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem deleteToolStripMenuItem;
-        private System.Windows.Forms.ToolStripSeparator toolStripMenuItem2;
         private System.Windows.Forms.ToolStripMenuItem changePasswordToolStripMenuItem;
         private System.Windows.Forms.Button btnAddNewUser;
+        private System.Windows.Forms.ToolStripSeparator deActivateToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem deActivateToolStripMenuItem1;
+        private System.Windows.Forms.ToolStripMenuItem deActivateToolStripMenuItem2;
     }
 }
