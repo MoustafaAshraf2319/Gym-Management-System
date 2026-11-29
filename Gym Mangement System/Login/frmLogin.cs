@@ -21,11 +21,11 @@ namespace Gym_Management_System.Login
 
         private void frmLogin_Load(object sender, EventArgs e)
         {
-            string Username = "", Password = "";
-            if (clsGlobal.GetStoredCredential(ref Username, ref Password))
+            txtPassword.Focus();
+            string Username = "";
+            if (clsGlobal.GetStoredCredential(ref Username))
             {
                 txtUserName.Text = Username;
-                txtPassword.Text = Password;
                 chkRememberMe.Checked = true;
             }
             else
@@ -34,21 +34,31 @@ namespace Gym_Management_System.Login
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            clsUser User = clsUser.FindByUsernameAndPassword(txtUserName.Text.Trim(), txtPassword.Text.Trim());
-            if (User != null)
+            string userName = txtUserName.Text.Trim();
+            string password = txtPassword.Text;
+
+            clsUser User = clsUser.FindByUsername(userName);
+            if (User != null && User.IsPasswordCorrect(password))
             {
+                if (!User.IsActive)
+                {
+                    txtPassword.Text = "";
+                    MessageBox.Show("This account is deactivated. Contact the administrator.",
+                        "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 if (chkRememberMe.Checked)
-                {
-                    clsGlobal.RememberUsernameAndPassword(txtUserName.Text.Trim(), txtPassword.Text.Trim());
-                }
+                    clsGlobal.RememberUsername(userName);
                 else
-                {
-                    clsGlobal.RememberUsernameAndPassword("", "");
-                }
+                    clsGlobal.RememberUsername("");
+
+                txtPassword.Text = "";
+
                 clsGlobal.CurrentUser = User;
                 this.Hide();
                 frmMain frm = new frmMain(this);
                 frm.ShowDialog();
+                clsGlobal.CurrentUser = null;
                 this.Show();
             }
             else
