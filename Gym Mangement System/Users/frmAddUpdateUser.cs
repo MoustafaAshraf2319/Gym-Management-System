@@ -50,6 +50,7 @@ namespace Gym_Management_System.Users
                 tpLoginInfo.Enabled = false;
                 btnSave.Enabled = false;
                 ctrlPersonCardWithFilter1.FilterFocus();
+                chkIsActive.Checked = true;
             }
             else
             {
@@ -86,6 +87,7 @@ namespace Gym_Management_System.Users
             ctrlPersonCardWithFilter1.LoadData(_User.PersonID);
             lblUserID.Text = _User.UserID.ToString();
             txtUserName.Text = _User.UserName;
+            chkIsActive.Checked = _User.IsActive;
         }
 
         private void btnPersonInfoNext_Click(object sender, EventArgs e)
@@ -180,6 +182,8 @@ namespace Gym_Management_System.Users
             }
 
             _User.UserName = txtUserName.Text.Trim();
+            _User.IsActive = chkIsActive.Checked;
+
             if (_Mode == enMode.AddNew)
             {
                 _User.PersonID = ctrlPersonCardWithFilter1.PersonID;
