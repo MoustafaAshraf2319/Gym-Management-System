@@ -134,10 +134,10 @@ namespace GymBusinessLayer
             return clsUserData.IsUserExistForPersonID(PersonID);
         }
 
-        public static bool ChangePassword(int UserID, string NewPassword)
+        public bool ChangePassword( string NewPassword)
         {
             string hashedPassword = clsUtil.ComputeHash(NewPassword);
-            return clsUserData.ChangePassword(UserID, hashedPassword);
+            return clsUserData.ChangePassword(this.UserID, hashedPassword);
         }
 
         public bool IsPasswordCorrect(string Password)

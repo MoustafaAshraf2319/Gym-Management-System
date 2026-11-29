@@ -158,7 +158,7 @@ namespace GymDataAccessLayer
 
             string query = @"UPDATE Users  
                      SET Username = @Username,
-                         PersonID = @PersonID,                         
+                         PersonID = @PersonID                         
                    WHERE UserID = @UserID";
 
             try
@@ -353,5 +353,6 @@ namespace GymDataAccessLayer
 
             return (rowsAffected > 0);
         }
+
     }
 }

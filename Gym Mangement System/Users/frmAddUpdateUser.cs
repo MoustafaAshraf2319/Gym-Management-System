@@ -31,14 +31,24 @@ namespace Gym_Management_System.Users
             _Mode = enMode.Update;
         }
 
+        private void _LockPasswordFields()
+        {
+            txtPassword.Enabled = false;
+            txtConfirmPassword.Enabled = false;
+            txtPassword.CausesValidation = false;
+            txtConfirmPassword.CausesValidation = false;
+        }
+
         private void _ResetDefaultValues()
         {
+            errorProvider1.Clear();
             if (_Mode == enMode.AddNew)
             {
                 lblTitle.Text = "Add New User";
                 this.Text = "Add New User";
                 _User = new clsUser();
                 tpLoginInfo.Enabled = false;
+                btnSave.Enabled = false;
                 ctrlPersonCardWithFilter1.FilterFocus();
             }
             else
@@ -47,6 +57,7 @@ namespace Gym_Management_System.Users
                 this.Text = "Update User";
                 tpLoginInfo.Enabled = true;
                 btnSave.Enabled = true;
+                _LockPasswordFields();
             }
 
             lblUserID.Text = "[????]";
@@ -69,6 +80,7 @@ namespace Gym_Management_System.Users
             if (_User == null)
             {
                 MessageBox.Show("User is not found", "Not Found",MessageBoxButtons.OK,MessageBoxIcon.Error);
+                this.Close();
                 return;
             }
             ctrlPersonCardWithFilter1.LoadData(_User.PersonID);
@@ -105,6 +117,7 @@ namespace Gym_Management_System.Users
                 ctrlPersonCardWithFilter1.FilterFocus();
             }
         }
+
         private void txtUserName_Validating(object sender, CancelEventArgs e)
         {
             string userName = txtUserName.Text.Trim();
@@ -117,7 +130,7 @@ namespace Gym_Management_System.Users
            
             errorProvider1.SetError(txtUserName, null);
 
-            bool isNameChanged = _Mode == enMode.AddNew || _User.UserName != userName;
+            bool isNameChanged = _Mode == enMode.AddNew || !string.Equals(_User.UserName, userName, StringComparison.OrdinalIgnoreCase);
 
             if (isNameChanged && clsUser.isUserExist(userName))
             {
@@ -125,28 +138,35 @@ namespace Gym_Management_System.Users
                 errorProvider1.SetError(txtUserName, "Username is used by another user");
             }
         }
+
         private void txtPassword_Validating(object sender, CancelEventArgs e)
         {
-            if (string.IsNullOrEmpty(txtPassword.Text.Trim()))
+            if (string.IsNullOrWhiteSpace(txtPassword.Text))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtPassword, "Password cannot be blank");
+                return;
             }
-            else
+            if (txtPassword.Text.Length < 6)
             {
-                errorProvider1.SetError(txtPassword, null);
+                e.Cancel = true;
+                errorProvider1.SetError(txtPassword, "Password must be more than or equal 6 chars!");
+                return;
             }
+
+            errorProvider1.SetError(txtPassword, null);
         }
+
         private void txtConfirmPassword_Validating(object sender, CancelEventArgs e)
         {
-            if (txtConfirmPassword.Text.Trim() != txtPassword.Text.Trim())
+            if (txtConfirmPassword.Text != txtPassword.Text)
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtConfirmPassword, "Password Confirmation does not match Password!");
             }
             else
             {
-                errorProvider1.SetError(txtConfirmPassword, "");
+                errorProvider1.SetError(txtConfirmPassword, null);
             }
         }
 
@@ -160,34 +180,26 @@ namespace Gym_Management_System.Users
             }
 
             _User.UserName = txtUserName.Text.Trim();
-            _User.PersonID = ctrlPersonCardWithFilter1.PersonID;
-
-            bool isPasswordChanged = (_Mode == enMode.Update) && !_User.IsPasswordCorrect(txtPassword.Text.Trim());
-
             if (_Mode == enMode.AddNew)
-                _User.Password = txtPassword.Text.Trim();
-
-            if (!_User.Save())
             {
-                MessageBox.Show("Error: Data Is not Saved Successfully.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                _User.PersonID = ctrlPersonCardWithFilter1.PersonID;
+                _User.Password = txtPassword.Text;      
             }
 
-            if (isPasswordChanged)
+            if (_User.Save())
             {
-                if (!clsUser.ChangePassword(_User.UserID, txtPassword.Text.Trim()))
-                {
-                    MessageBox.Show("Warning: Other data was saved, but the password was not updated.",
-                        "Partial Save", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
+                lblUserID.Text = _User.UserID.ToString();
+                _Mode = enMode.Update;
+                lblTitle.Text = "Update User";
+                this.Text = "Update User";
+                _LockPasswordFields();
+                ctrlPersonCardWithFilter1.FilterEnabled = false;
+                MessageBox.Show("Data Saved Successfully", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-
-            lblUserID.Text = _User.UserID.ToString();
-            _Mode = enMode.Update;
-            lblTitle.Text = "Update User";
-            this.Text = "Update User";
-            MessageBox.Show("Data Saved Successfully", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            else
+            {
+                MessageBox.Show("Error: Data is not saved Successfully.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
