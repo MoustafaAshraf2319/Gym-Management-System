@@ -194,6 +194,7 @@ namespace Gym_Management_System.Memberships
         {
             _Membership.PaymentInfo.Amount = decimal.Parse(txtAmount.Text);
             _Membership.PaymentInfo.Method = cbPaymentMethods.Text;
+            _Membership.PaymentInfo.CreatedByUserID = clsGlobal.CurrentUser.UserID;
         }       
 
         private void btnSave_Click(object sender, EventArgs e)

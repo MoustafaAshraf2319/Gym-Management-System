@@ -1,6 +1,7 @@
 ﻿using Gym_Management_System.Login;
 using Gym_Management_System.Members;
 using Gym_Management_System.Memberships;
+using Gym_Management_System.Payments;
 using Gym_Management_System.Users;
 using GymBusinessLayer;
 using System;
@@ -55,6 +56,12 @@ namespace Gym_Management_System
             frmListUsers listUsers = new frmListUsers();
             listUsers.ShowDialog();
             _RefreshMainForm();
+        }
+
+        private void paymentsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmListPayments frm = new frmListPayments();
+            frm.ShowDialog();
         }
     }
 }

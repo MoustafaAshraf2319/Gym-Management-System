@@ -19,6 +19,8 @@ namespace GymBusinessLayer
         public string Method { get; set; }
         public int MembershipID { get; set; }
 
+        public int CreatedByUserID { get; set; }
+
         public clsPayment()
         {
             this.PaymentID = -1;
@@ -26,18 +28,20 @@ namespace GymBusinessLayer
             this.Amount = 0m;
             this.Method = "";
             this.MembershipID = -1;
+            this.CreatedByUserID = -1;
 
             Mode = enMode.AddNew;
         }
 
         private clsPayment(int paymentID, DateTime paymentDate, decimal amount,
-            string method, int membershipID)
+            string method, int membershipID, int CreatedByUserID)
         {
             this.PaymentID = paymentID;
             this.PaymentDate = paymentDate;
             this.Amount = amount;
             this.Method = method;
             this.MembershipID = membershipID;
+            this.CreatedByUserID = CreatedByUserID;
 
             Mode = enMode.Update;
         }
@@ -45,7 +49,7 @@ namespace GymBusinessLayer
         private bool _AddNewPayment()
         {
             this.PaymentID = clsPaymentData.AddNewPayment(this.PaymentDate, this.Amount,
-                this.Method, this.MembershipID);
+                this.Method, this.MembershipID, this.CreatedByUserID);
 
             return (this.PaymentID != -1);
         }
@@ -53,7 +57,7 @@ namespace GymBusinessLayer
         private bool _UpdatePayment()
         {
             return clsPaymentData.UpdatePayment(this.PaymentID, this.PaymentDate, this.Amount,
-                this.Method, this.MembershipID);
+                this.Method, this.MembershipID, this.CreatedByUserID);
         }
 
         public static clsPayment Find(int paymentID)
@@ -61,14 +65,14 @@ namespace GymBusinessLayer
             DateTime paymentDate = DateTime.MinValue;
             decimal amount = 0m;
             string method = "";
-            int membershipID = -1;
+            int membershipID = -1, CreatedByUserID = -1;
 
             bool isFound = clsPaymentData.GetPaymentInfoByID(paymentID, ref paymentDate, ref amount,
-                ref method, ref membershipID);
+                ref method, ref membershipID, ref CreatedByUserID);
 
             if (isFound)
             {
-                return new clsPayment(paymentID, paymentDate, amount, method, membershipID);
+                return new clsPayment(paymentID, paymentDate, amount, method, membershipID, CreatedByUserID);
             }
 
             return null;
@@ -79,14 +83,14 @@ namespace GymBusinessLayer
             DateTime paymentDate = DateTime.MinValue;
             decimal amount = 0m;
             string method = "";
-            int paymentID = -1;
+            int paymentID = -1, CreatedByUserID = -1;
 
             bool isFound = clsPaymentData.GetPaymentInfoByMembershipID(membershipID, ref paymentID, 
-                ref paymentDate, ref amount, ref method);
+                ref paymentDate, ref amount, ref method, ref CreatedByUserID);
 
             if (isFound)
             {
-                return new clsPayment(paymentID, paymentDate, amount, method, membershipID);
+                return new clsPayment(paymentID, paymentDate, amount, method, membershipID, CreatedByUserID);
             }
 
             return null;

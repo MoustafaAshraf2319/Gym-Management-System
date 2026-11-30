@@ -103,6 +103,7 @@
             this.txtFilterValue.Size = new System.Drawing.Size(256, 30);
             this.txtFilterValue.TabIndex = 115;
             this.txtFilterValue.TextChanged += new System.EventHandler(this.txtFilterValue_TextChanged);
+            this.txtFilterValue.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtFilterValue_KeyPress);
             // 
             // label1
             // 
@@ -151,7 +152,7 @@
             this.editMemberToolStripMenuItem,
             this.deleteMemberToolStripMenuItem});
             this.cmsMembers.Name = "contextMenuStrip1";
-            this.cmsMembers.Size = new System.Drawing.Size(229, 116);
+            this.cmsMembers.Size = new System.Drawing.Size(229, 88);
             // 
             // showMemberInfoToolStripMenuItem
             // 

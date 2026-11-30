@@ -116,5 +116,11 @@ namespace Gym_Management_System.Members
             frm.ShowDialog();
             frmListMembers_Load(null, null);
         }
+
+        private void txtFilterValue_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (cbFilterBy.Text == "Person ID" || cbFilterBy.Text == "Member ID")
+                e.Handled = !char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar);
+        }
     }
 }

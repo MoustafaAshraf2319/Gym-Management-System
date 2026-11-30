@@ -11,7 +11,7 @@ namespace GymDataAccessLayer
     public class clsPaymentData
     {
         public static bool GetPaymentInfoByID(int PaymentID, ref DateTime PaymentDate,
-            ref decimal Amount, ref string Method, ref int MembershipID)
+            ref decimal Amount, ref string Method, ref int MembershipID, ref int CreatedByUserID)
         {
             bool isFound = false;
 
@@ -35,6 +35,7 @@ namespace GymDataAccessLayer
                             Amount = Convert.ToDecimal(reader["Amount"]);
                             Method = reader["PaymentMethod"].ToString();
                             MembershipID = Convert.ToInt32(reader["MembershipID"]);
+                            CreatedByUserID = Convert.ToInt32(reader["CreatedByUserID"]);
                         }
                     }
                 }
@@ -48,7 +49,7 @@ namespace GymDataAccessLayer
             return isFound;
         }
         public static bool GetPaymentInfoByMembershipID(int MembershipID, ref int PaymentID,
-            ref DateTime PaymentDate, ref decimal Amount, ref string Method)
+            ref DateTime PaymentDate, ref decimal Amount, ref string Method, ref int CreatedByUserID)
         {
             bool isFound = false;
 
@@ -72,6 +73,7 @@ namespace GymDataAccessLayer
                             PaymentDate = Convert.ToDateTime(reader["PaymentDate"]);
                             Amount = Convert.ToDecimal(reader["Amount"]);
                             Method = reader["PaymentMethod"].ToString();
+                            CreatedByUserID = Convert.ToInt32(reader["CreatedByUserID"]);
                         }
                     }
                 }
@@ -86,12 +88,12 @@ namespace GymDataAccessLayer
         }
 
         public static int AddNewPayment(DateTime PaymentDate, decimal Amount, string Method,
-            int MembershipID)
+            int MembershipID, int CreatedByUserID)
         {
             int PaymentID = -1;
 
-            string query = @"INSERT INTO Payments (PaymentDate, Amount, PaymentMethod, MembershipID)
-                VALUES (@PaymentDate, @Amount, @Method, @MembershipID);
+            string query = @"INSERT INTO Payments (PaymentDate, Amount, PaymentMethod, MembershipID, CreatedByUserID)
+                VALUES (@PaymentDate, @Amount, @Method, @MembershipID, @CreatedByUserID);
                 SELECT SCOPE_IDENTITY();";
 
             try
@@ -99,10 +101,11 @@ namespace GymDataAccessLayer
                 using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    command.Parameters.Add("@PaymentDate", SqlDbType.DateTime).Value = PaymentDate;
-                    command.Parameters.Add("@Amount", SqlDbType.Decimal).Value = Amount;
-                    command.Parameters.Add("@Method", Method).Value = Method;
-                    command.Parameters.Add("@MembershipID", SqlDbType.Int).Value = MembershipID;
+                    command.Parameters.AddWithValue("@PaymentDate", PaymentDate);
+                    command.Parameters.AddWithValue("@Amount", Amount);
+                    command.Parameters.AddWithValue("@Method", Method);
+                    command.Parameters.AddWithValue("@MembershipID", MembershipID);
+                    command.Parameters.AddWithValue("@CreatedByUserID", CreatedByUserID);
 
                     connection.Open();
                     object result = command.ExecuteScalar();
@@ -122,7 +125,7 @@ namespace GymDataAccessLayer
         }
 
         public static bool UpdatePayment(int PaymentID, DateTime PaymentDate,
-            decimal Amount, string Method, int MembershipID)
+            decimal Amount, string Method, int MembershipID, int CreatedByUserID)
         {
             int rowsAffected = 0;
 
@@ -130,7 +133,8 @@ namespace GymDataAccessLayer
                 SET PaymentDate = @PaymentDate,
                     Amount = @Amount,
                     Method = @Method,
-                    MembershipID = @MembershipID
+                    MembershipID = @MembershipID,
+                    CreatedByUserID = @CreatedByUserID
                 WHERE PaymentID = @PaymentID;";
 
             try
@@ -138,11 +142,12 @@ namespace GymDataAccessLayer
                 using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    command.Parameters.Add("@PaymentID", SqlDbType.Int).Value = PaymentID;
-                    command.Parameters.Add("@PaymentDate", SqlDbType.DateTime).Value = PaymentDate;
-                    command.Parameters.Add("@Amount", SqlDbType.Decimal).Value = Amount;
-                    command.Parameters.Add("@Method", SqlDbType.TinyInt).Value = Method;
-                    command.Parameters.Add("@MembershipID", SqlDbType.Int).Value = MembershipID;
+                    command.Parameters.AddWithValue("@PaymentID", PaymentID);
+                    command.Parameters.AddWithValue("@PaymentDate", PaymentDate);
+                    command.Parameters.AddWithValue("@Amount", Amount);
+                    command.Parameters.AddWithValue("@Method", Method);
+                    command.Parameters.AddWithValue("@MembershipID", MembershipID);
+                    command.Parameters.AddWithValue("@CreatedByUserID", CreatedByUserID);
 
                     connection.Open();
                     rowsAffected = command.ExecuteNonQuery();

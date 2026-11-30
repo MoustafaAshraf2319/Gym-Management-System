@@ -50,7 +50,6 @@ namespace Gym_Management_System.Memberships
 
                 dgvMemberships.Columns[7].HeaderText = "Created By User ID";
                 dgvMemberships.Columns[7].Width = 170;
-
             }
         }
 
@@ -178,7 +177,12 @@ namespace Gym_Management_System.Memberships
                 MessageBox.Show("Failed to find this membership.", "Fail", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
-        }       
-        
+        }
+
+        private void txtFilterValue_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (cbFilterBy.Text == "Membership ID" || cbFilterBy.Text == "Member ID")
+                e.Handled = !char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar);
+        }
     }
 }
