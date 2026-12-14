@@ -36,7 +36,6 @@
             this.attendanceToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.paymentsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.expensesToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
-            this.reportsToolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
             this.label1 = new System.Windows.Forms.Label();
             this.lblTotalMembers = new System.Windows.Forms.Label();
             this.lblActiveMemberships = new System.Windows.Forms.Label();
@@ -64,8 +63,7 @@
             this.usersToolStripMenuItem,
             this.attendanceToolStripMenuItem,
             this.paymentsToolStripMenuItem,
-            this.expensesToolStripMenuItem1,
-            this.reportsToolStripMenuItem2});
+            this.expensesToolStripMenuItem1});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
             this.menuStrip1.Size = new System.Drawing.Size(1797, 53);
@@ -104,6 +102,7 @@
             this.attendanceToolStripMenuItem.Name = "attendanceToolStripMenuItem";
             this.attendanceToolStripMenuItem.Size = new System.Drawing.Size(200, 49);
             this.attendanceToolStripMenuItem.Text = "Attendance";
+            this.attendanceToolStripMenuItem.Click += new System.EventHandler(this.attendanceToolStripMenuItem_Click);
             // 
             // paymentsToolStripMenuItem
             // 
@@ -117,12 +116,6 @@
             this.expensesToolStripMenuItem1.Name = "expensesToolStripMenuItem1";
             this.expensesToolStripMenuItem1.Size = new System.Drawing.Size(166, 49);
             this.expensesToolStripMenuItem1.Text = "Expenses";
-            // 
-            // reportsToolStripMenuItem2
-            // 
-            this.reportsToolStripMenuItem2.Name = "reportsToolStripMenuItem2";
-            this.reportsToolStripMenuItem2.Size = new System.Drawing.Size(144, 49);
-            this.reportsToolStripMenuItem2.Text = "Reports";
             // 
             // label1
             // 
@@ -305,7 +298,6 @@
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.ToolStripMenuItem expensesToolStripMenuItem1;
-        private System.Windows.Forms.ToolStripMenuItem reportsToolStripMenuItem2;
     }
 }
 

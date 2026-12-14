@@ -89,6 +89,7 @@ namespace GymBusinessLayer
                 return new clsMember(MemberID, PersonID, person);
         }
 
+        
 
         public static DataTable GetAllMembers()
         {

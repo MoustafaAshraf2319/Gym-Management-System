@@ -118,9 +118,7 @@ namespace GymDataAccessLayer
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
                         if (reader.HasRows)
-                        {
                             dt.Load(reader);
-                        }
                     }
                 }
             }
@@ -181,7 +179,7 @@ namespace GymDataAccessLayer
 
         public static bool UpdateMembership(int MembershipID, DateTime StartDate, DateTime ExpirationDate,
             decimal BasePrice, decimal Discount, decimal TotalPrice, bool IsCancelled,
-            DateTime CancellationDate, int MembershipPlanID, int MemberID, int CreatedByUserID)
+            DateTime CancellationDate, int MembershipPlanID)
         {
             int rowsAffected = 0;
 
@@ -194,8 +192,6 @@ namespace GymDataAccessLayer
                              IsCancelled = @IsCancelled,
                              CancellationDate = @CancellationDate,
                              MembershipPlanID = @MembershipPlanID,
-                             MemberID = @MemberID
-                             CreatedByUserID = @CreatedByUserID
                          WHERE MembershipID = @MembershipID";
 
             try
@@ -213,8 +209,6 @@ namespace GymDataAccessLayer
                     command.Parameters.AddWithValue("@CancellationDate",
                         (!IsCancelled || CancellationDate == DateTime.MinValue) ? DBNull.Value : (object)CancellationDate);
                     command.Parameters.AddWithValue("@MembershipPlanID", MembershipPlanID);
-                    command.Parameters.AddWithValue("@MemberID", MemberID);
-                    command.Parameters.AddWithValue("@CreatedByUserID", CreatedByUserID);
 
                     connection.Open();
                     rowsAffected = command.ExecuteNonQuery();
@@ -317,8 +311,8 @@ namespace GymDataAccessLayer
             int count = 0;
 
             string query = @"SELECT COUNT(DISTINCT m.MemberID) FROM Memberships m WHERE m.IsCancelled = 0
-                            AND CAST(m.ExpirationDate AS DATE) >= CAST(GETDATE() AS DATE)
-                            AND CAST(m.ExpirationDate AS DATE) <= DATEADD(day, @DaysThreshold,
+                            AND CAST(m.EndDate AS DATE) >= CAST(GETDATE() AS DATE)
+                            AND CAST(m.EndDate AS DATE) <= DATEADD(day, @DaysThreshold,
                             CAST(GETDATE() AS DATE));";
 
             try
@@ -345,13 +339,46 @@ namespace GymDataAccessLayer
             return count;
         }
 
+        public static int GetActiveMembershipIDByMemberID(int memberID)
+        {
+            int activeMembershipID = -1;
+
+            string query = @"SELECT TOP 1 MembershipID FROM Memberships
+                     WHERE MemberID = @MemberID AND EndDate >= CAST(GETDATE() AS date) and IsCancelled = 0
+                     ORDER BY EndDate DESC;";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.Add("@MemberID", SqlDbType.Int).Value = memberID;
+
+                    connection.Open();
+                    object result = command.ExecuteScalar();
+
+                    if (result != null && int.TryParse(result.ToString(), out int membershipID))
+                    {
+                        activeMembershipID = membershipID;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                activeMembershipID = -1;
+                clsEventLog.LogException(ex);
+            }
+
+            return activeMembershipID;
+        }
+
         public static bool IsActiveMembershipExistsForPersonID(int PersonID)
         {
             bool isFound = false;
 
             string query = @"SELECT Found = 1 FROM Memberships m inner join Members mb on m.MemberID 
                             = mb.MemberID inner join People p on mb.PersonID = p.PersonID 
-                            WHERE p.PersonID = @PersonID";
+                            WHERE p.PersonID = @PersonID and m.EndDate >= GETDATE() and m.IsCancelled = 0";
 
             try
             {
@@ -373,6 +400,6 @@ namespace GymDataAccessLayer
             }
             return isFound;
         }
-       
+
     }
 }

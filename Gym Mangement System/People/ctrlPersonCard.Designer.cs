@@ -80,7 +80,7 @@
             this.gbMemberInfo.Controls.Add(this.pbPersonImage);
             this.gbMemberInfo.Location = new System.Drawing.Point(0, 0);
             this.gbMemberInfo.Name = "gbMemberInfo";
-            this.gbMemberInfo.Size = new System.Drawing.Size(896, 230);
+            this.gbMemberInfo.Size = new System.Drawing.Size(867, 230);
             this.gbMemberInfo.TabIndex = 0;
             this.gbMemberInfo.TabStop = false;
             this.gbMemberInfo.Text = "Person Info";
@@ -303,7 +303,7 @@
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "ctrlPersonCard";
-            this.Size = new System.Drawing.Size(904, 237);
+            this.Size = new System.Drawing.Size(873, 237);
             this.gbMemberInfo.ResumeLayout(false);
             this.gbMemberInfo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();

@@ -67,5 +67,18 @@ namespace Gym_Management_System.Login
                 MessageBox.Show("Invalid Username/Password.", "Wrong Credentials", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void txtPassword_Validating(object sender, CancelEventArgs e)
+        {
+            if(string.IsNullOrEmpty(txtPassword.Text))
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txtPassword, "This field is required!");
+            }
+            else
+            {
+                errorProvider1.SetError(txtPassword, null);
+            }
+        }
     }
 }

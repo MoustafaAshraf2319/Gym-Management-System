@@ -33,7 +33,7 @@ namespace GymDataAccessLayer
                             isFound = true;
 
                             FirstName = (string)reader["FirstName"];
-                            SecondName = (string)reader["SecondName"];
+                            SecondName = reader["SecondName"] == DBNull.Value ? "" : (string)reader["SecondName"];
                             LastName = (string)reader["LastName"];
                             DateOfBirth = (DateTime)reader["DateOfBirth"];
                             Phone = (string)reader["Phone"];

@@ -29,26 +29,25 @@ namespace Gym_Management_System.Attendance
             }
 
             int activeMembershipID = clsMembership.GetActiveMembershipIDByMemberID(memberID);
-            if (activeMembershipID == -1)
+            if (activeMembershipID > 0)
             {
-                _ResetMembershipLabels();
-                lblStatus.Text = "No Active Membership";
-                btnCheckIn.Enabled = false;
+                lblMembershipID.Text = activeMembershipID.ToString();
+                lblStatus.Text = "Active";
+                btnCheckIn.Enabled = true;
                 return;
             }
 
-            clsMembership membership = clsMembership.Find(activeMembershipID);
-            if (membership == null)
+            clsMembership latest = clsMembership.FindByMemberID(memberID);
+            if (latest == null)
             {
                 _ResetMembershipLabels();
-                lblStatus.Text = "Not Found";
-                btnCheckIn.Enabled = false;
+                lblStatus.Text = "No Membership";
                 return;
             }
 
-            lblMembershipID.Text = membership.MembershipID.ToString();
-            lblStatus.Text = "Active";
-            btnCheckIn.Enabled = true;
+            lblMembershipID.Text = latest.MembershipID.ToString();
+            lblStatus.Text = latest.IsCancelled ? "Cancelled" : "Expired";
+            btnCheckIn.Enabled = false;
         }
 
         private void btnCheckIn_Click(object sender, EventArgs e)

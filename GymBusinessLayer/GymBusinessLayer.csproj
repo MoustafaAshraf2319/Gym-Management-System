@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="clsAttendance.cs" />
     <Compile Include="clsMember.cs" />
     <Compile Include="clsMembership.cs" />
     <Compile Include="clsMembershipPlan.cs" />

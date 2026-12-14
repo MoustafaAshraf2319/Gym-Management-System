@@ -1,4 +1,5 @@
-﻿using Gym_Management_System.Login;
+﻿using Gym_Management_System.Attendance;
+using Gym_Management_System.Login;
 using Gym_Management_System.Members;
 using Gym_Management_System.Memberships;
 using Gym_Management_System.Payments;
@@ -61,6 +62,12 @@ namespace Gym_Management_System
         private void paymentsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmListPayments frm = new frmListPayments();
+            frm.ShowDialog();
+        }
+
+        private void attendanceToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmListAttendance frm = new frmListAttendance();    
             frm.ShowDialog();
         }
     }

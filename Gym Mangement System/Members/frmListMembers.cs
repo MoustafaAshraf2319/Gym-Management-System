@@ -34,13 +34,19 @@ namespace Gym_Management_System.Members
                 dgvMembers.Columns[1].Width = 80;
 
                 dgvMembers.Columns[2].HeaderText = "Full Name";
-                dgvMembers.Columns[2].Width = 350;
+                dgvMembers.Columns[2].Width = 250;
 
-                dgvMembers.Columns[3].HeaderText = "Phone";
+                dgvMembers.Columns[3].HeaderText = "Date Of Birth";
                 dgvMembers.Columns[3].Width = 150;
 
-                dgvMembers.Columns[3].HeaderText = "Gender";
-                dgvMembers.Columns[3].Width = 150;
+                dgvMembers.Columns[4].HeaderText = "Gender";
+                dgvMembers.Columns[4].Width = 150;
+
+                dgvMembers.Columns[5].HeaderText = "Phone";
+                dgvMembers.Columns[5].Width = 150;
+
+                dgvMembers.Columns[6].HeaderText = "Address";
+                dgvMembers.Columns[6].Width = 150;
             }
         }
 
