@@ -1,7 +1,7 @@
 ﻿using GymDataAccessLayer;
 using System;
 using System.Data;
-
+using System.Transactions;
 
 namespace GymBusinessLayer
 {
@@ -83,59 +83,75 @@ namespace GymBusinessLayer
             if (plan == null || !plan.IsActive)
                 return false;
 
-            decimal expectedTotal = this.BasePrice - this.Discount;
-            if (this.TotalPrice != expectedTotal)
-                return false;
-
-            // 1) Checking Payment
+            // 1) Validate Discount & calculate TotalPrice in BL
             if (this.Discount < 0 || this.Discount > this.BasePrice)
                 return false;
 
             this.TotalPrice = this.BasePrice - this.Discount;
 
+            // 2) Checking Payment
             if (this.TotalPrice > 0)
             {
                 if (this.PaymentInfo == null)
                     return false;
-                //Current Condition
+
                 if (this.PaymentInfo.Amount != this.TotalPrice)
                     return false;
             }
 
-            // 2) Member
-            clsMember member = clsMember.FindByPersonID(this.PersonID);
-            if (member == null)
+            TransactionOptions options = new TransactionOptions
             {
-                member = new clsMember();
-                member.PersonID = this.PersonID;
-                if (!member.Save())
-                    return false;
-            }
-            this.MemberID = member.MemberID;
+                IsolationLevel = System.Transactions.IsolationLevel.ReadCommitted
+            };
 
-            // 3) Membership
-            this.MembershipID = clsMembershipsData.AddNewMembership(this.StartDate, this.ExpirationDate,
-                this.BasePrice, this.Discount, this.TotalPrice, this.IsCancelled, this.CancellationDate,
-                this.MembershipPlanID, this.MemberID, this.CreatedByUserID);
-
-            if (this.MembershipID == -1)
-                return false;
-
-            // 4) Payment
-            if (this.TotalPrice > 0)
+            using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, options))
             {
-                this.PaymentInfo.MembershipID = this.MembershipID;
-                this.PaymentInfo.PaymentDate = DateTime.Now;
+                bool isNewMember = false;
 
-                if (!this.PaymentInfo.Save())
+                // 3) Member
+                clsMember member = clsMember.FindByPersonID(this.PersonID);
+                if (member == null)
                 {
-                    this.Delete();
-                    this.MembershipID = -1;
+                    member = new clsMember();
+                    member.PersonID = this.PersonID;
+                    if (!member.Save())
+                    {
+                        this.MemberID = -1;
+                        return false;
+                    }
+                    isNewMember = true;
+                }
+                this.MemberID = member.MemberID;
+
+                // 4) Membership
+                this.MembershipID = clsMembershipsData.AddNewMembership(this.StartDate, this.ExpirationDate,
+                    this.BasePrice, this.Discount, this.TotalPrice, this.IsCancelled, this.CancellationDate,
+                    this.MembershipPlanID, this.MemberID, this.CreatedByUserID);
+
+                if (this.MembershipID == -1)
+                {
+                    if (isNewMember)
+                        this.MemberID = -1;
                     return false;
                 }
-            }
 
-            return true;
+                // 5) Payment
+                if (this.TotalPrice > 0)
+                {
+                    this.PaymentInfo.MembershipID = this.MembershipID;
+                    this.PaymentInfo.PaymentDate = DateTime.Now;
+
+                    if (!this.PaymentInfo.Save())
+                    {
+                        this.MembershipID = -1;
+                        if (isNewMember)
+                            this.MemberID = -1;
+                        return false;
+                    }
+                }
+                scope.Complete();
+                return true;
+            }
         }
 
         private bool _UpdateMembership()
@@ -225,6 +241,9 @@ namespace GymBusinessLayer
 
         public  bool Cancel()
         {
+            if (Mode != enMode.Update || this.IsCancelled)
+                return false;
+
             bool previousIsCancelled = this.IsCancelled;
             DateTime previousCancellationDate = this.CancellationDate;
 
