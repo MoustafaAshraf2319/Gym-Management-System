@@ -40,9 +40,9 @@
             this.cmsMemberships = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.showMembershipDetailsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.addNewMembershipToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.editToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cancelToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.activateToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnAddNewMembership = new System.Windows.Forms.Button();
             this.pbPersonImage = new System.Windows.Forms.PictureBox();
@@ -145,6 +145,7 @@
             this.dgvMemberships.Size = new System.Drawing.Size(1294, 371);
             this.dgvMemberships.TabIndex = 103;
             this.dgvMemberships.TabStop = false;
+            this.dgvMemberships.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dgvMemberships_CellMouseDown);
             // 
             // cmsMemberships
             // 
@@ -152,11 +153,12 @@
             this.cmsMemberships.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.showMembershipDetailsToolStripMenuItem,
             this.addNewMembershipToolStripMenuItem,
-            this.editToolStripMenuItem,
             this.deleteToolStripMenuItem,
-            this.cancelToolStripMenuItem});
+            this.cancelToolStripMenuItem,
+            this.activateToolStripMenuItem});
             this.cmsMemberships.Name = "cmsMemberships";
             this.cmsMemberships.Size = new System.Drawing.Size(256, 134);
+            this.cmsMemberships.Opening += new System.ComponentModel.CancelEventHandler(this.cmsMemberships_Opening);
             // 
             // showMembershipDetailsToolStripMenuItem
             // 
@@ -174,14 +176,6 @@
             this.addNewMembershipToolStripMenuItem.Text = "Add New Membership";
             this.addNewMembershipToolStripMenuItem.Click += new System.EventHandler(this.addNewMembershipToolStripMenuItem_Click);
             // 
-            // editToolStripMenuItem
-            // 
-            this.editToolStripMenuItem.Image = global::Gym_Management_System.Properties.Resources.edit_32;
-            this.editToolStripMenuItem.Name = "editToolStripMenuItem";
-            this.editToolStripMenuItem.Size = new System.Drawing.Size(255, 26);
-            this.editToolStripMenuItem.Text = "Edit";
-            this.editToolStripMenuItem.Click += new System.EventHandler(this.editToolStripMenuItem_Click);
-            // 
             // deleteToolStripMenuItem
             // 
             this.deleteToolStripMenuItem.Image = global::Gym_Management_System.Properties.Resources.Delete_32;
@@ -197,6 +191,14 @@
             this.cancelToolStripMenuItem.Size = new System.Drawing.Size(255, 26);
             this.cancelToolStripMenuItem.Text = "Cancel";
             this.cancelToolStripMenuItem.Click += new System.EventHandler(this.cancelToolStripMenuItem_Click);
+            // 
+            // activateToolStripMenuItem
+            // 
+            this.activateToolStripMenuItem.Image = global::Gym_Management_System.Properties.Resources.Passed1;
+            this.activateToolStripMenuItem.Name = "activateToolStripMenuItem";
+            this.activateToolStripMenuItem.Size = new System.Drawing.Size(255, 26);
+            this.activateToolStripMenuItem.Text = "Activate";
+            this.activateToolStripMenuItem.Click += new System.EventHandler(this.activateToolStripMenuItem_Click);
             // 
             // btnClose
             // 
@@ -279,8 +281,8 @@
         private System.Windows.Forms.ContextMenuStrip cmsMemberships;
         private System.Windows.Forms.ToolStripMenuItem showMembershipDetailsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem addNewMembershipToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem editToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem deleteToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem cancelToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem activateToolStripMenuItem;
     }
 }

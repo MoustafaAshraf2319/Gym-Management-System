@@ -19,38 +19,37 @@ namespace Gym_Management_System.Memberships
             InitializeComponent();
         }
 
+        private void _SetColumn(string name, string header, int width)
+        {
+            dgvMemberships.Columns[name].HeaderText = header;
+            dgvMemberships.Columns[name].Width = width;
+        }
+
+        private void _ConfigureColumns()
+        {
+            if (dgvMemberships.Columns.Count == 0)
+                return;
+            _SetColumn("MembershipID", "Membership ID", 150);
+            _SetColumn("MemberID", "Member ID", 120);
+            _SetColumn("FullName", "Full Name", 200);
+            _SetColumn("MembershipPlan", "Membership Plan", 160);
+            _SetColumn("StartDate", "Start Date", 120);
+            _SetColumn("EndDate", "Expiration Date", 160);
+            _SetColumn("Status", "Status", 120);
+            _SetColumn("CreatedByUserID", "Created By User ID", 170);
+        }
+
+        private void _RefreshData()
+        {
+            _dtAllMemberships = clsMembership.GetAllMemberships();
+            dgvMemberships.DataSource = _dtAllMemberships;
+            _ConfigureColumns();
+        }
+
         private void frmListMemberships_Load(object sender, EventArgs e)
         {
             cbFilterBy.SelectedIndex = 0;
-            _dtAllMemberships = clsMembership.GetAllMemberships();
-            dgvMemberships.DataSource = _dtAllMemberships;
-            lblRecordsCount.Text = dgvMemberships.Rows.Count.ToString();
-            if (dgvMemberships.Rows.Count > 0)
-            {
-                dgvMemberships.Columns[0].HeaderText = "Membership ID";
-                dgvMemberships.Columns[0].Width = 150;
-
-                dgvMemberships.Columns[1].HeaderText = "Member ID";
-                dgvMemberships.Columns[1].Width = 120;
-
-                dgvMemberships.Columns[2].HeaderText = "Full Name";
-                dgvMemberships.Columns[2].Width = 200;
-
-                dgvMemberships.Columns[3].HeaderText = "Membership Plan";
-                dgvMemberships.Columns[3].Width = 160;
-
-                dgvMemberships.Columns[4].HeaderText = "Start Date";
-                dgvMemberships.Columns[4].Width = 120;
-
-                dgvMemberships.Columns[5].HeaderText = "Expiration Date";
-                dgvMemberships.Columns[5].Width = 160;               
-
-                dgvMemberships.Columns[6].HeaderText = "Status";
-                dgvMemberships.Columns[6].Width = 120;
-
-                dgvMemberships.Columns[7].HeaderText = "Created By User ID";
-                dgvMemberships.Columns[7].Width = 170;
-            }
+            _RefreshData();
         }
 
         private void cbFilterBy_SelectedIndexChanged(object sender, EventArgs e)
@@ -103,28 +102,21 @@ namespace Gym_Management_System.Memberships
         {
             frmAddUpdateMembership addMembership = new frmAddUpdateMembership();
             addMembership.ShowDialog();
-            frmListMemberships_Load(null,null);
+            _RefreshData();
         }
 
         private void showMembershipDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmShowMembershipDetails frm = new frmShowMembershipDetails((int)dgvMemberships.CurrentRow.Cells[0].Value);
             frm.ShowDialog();
-            frmListMemberships_Load(null, null);
+            _RefreshData();
         }
 
         private void addNewMembershipToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmAddUpdateMembership addMembership = new frmAddUpdateMembership();
             addMembership.ShowDialog();
-            frmListMemberships_Load(null, null);
-        }
-
-        private void editToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            frmAddUpdateMembership addMembership = new frmAddUpdateMembership((int)dgvMemberships.CurrentRow.Cells[0].Value);
-            addMembership.ShowDialog();
-            frmListMemberships_Load(null, null);
+            _RefreshData();
         }
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
@@ -158,31 +150,106 @@ namespace Gym_Management_System.Memberships
 
             int MembershipID = (int)dgvMemberships.CurrentRow.Cells[0].Value;
 
-            clsMembership _Membership = clsMembership.Find(MembershipID);
+            clsMembership Membership = clsMembership.Find(MembershipID);
 
-            if (_Membership != null)
+            if (Membership == null)
             {
-                if (_Membership.Cancel())
-                {
-                    MessageBox.Show("Membership Cancelled Successfully.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    frmListMemberships_Load(null, null);
-                }
-                else
-                {
-                    MessageBox.Show("Could not cancel membership.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-            }
-            else
-            {
-                MessageBox.Show("Failed to find this membership.", "Fail", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Membership not found.", "Not Found",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
 
+
+            switch(Membership.Cancel())
+            {
+                case clsMembership.enCancelResult.Success:
+                    MessageBox.Show("Membership cancelled successfully", "Success",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    _RefreshData();
+                    break;
+                case clsMembership.enCancelResult.AlreadyCancelled:
+                    MessageBox.Show("This membership is already cancelled", "Already Cancelled",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    break;
+                case clsMembership.enCancelResult.Expired:
+                    MessageBox.Show("Expired memberships can't be cancelled", "Not Allowed",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    break;
+                default:
+                    MessageBox.Show("Failed to cancel this membership", "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    break;
+            }
+        }
+
+        private void activateToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are you sure you want to activate this membership ?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+                return;
+
+            int MembershipID = (int)dgvMemberships.CurrentRow.Cells[0].Value;
+
+            clsMembership Membership = clsMembership.Find(MembershipID);
+
+            if (Membership == null)
+            {
+                MessageBox.Show("Membership not found.", "Not Found",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+
+            switch (Membership.Activate())
+            {
+                case clsMembership.enActivateResult.Success:
+                    MessageBox.Show("Membership activated successfully", "Success",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    _RefreshData();
+                    break;
+                case clsMembership.enActivateResult.AlreadyActive:
+                    MessageBox.Show("This membership is already active", "Already Active",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    break;
+                case clsMembership.enActivateResult.Expired:
+                    MessageBox.Show("Expired memberships can't be activated", "Not Allowed",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    break;
+                case clsMembership.enActivateResult.ActiveMembershipExists:
+                    MessageBox.Show("This person already has another active membership", "Not Allowed",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    break;
+                default:
+                    MessageBox.Show("Failed to activate the membership", "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    break;
+            }
         }
 
         private void txtFilterValue_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (cbFilterBy.Text == "Membership ID" || cbFilterBy.Text == "Member ID")
                 e.Handled = !char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar);
+        }
+
+        private void cmsMemberships_Opening(object sender, CancelEventArgs e)
+        {
+            DataGridViewRow row = dgvMemberships.CurrentRow;
+            if (row == null)
+            {
+                e.Cancel = true;
+                return;
+            }
+
+            string status = row.Cells["Status"].Value?.ToString();
+
+            cancelToolStripMenuItem.Enabled = (status == "Active");
+            activateToolStripMenuItem.Enabled = (status == "Cancelled");
+        }
+
+        private void dgvMemberships_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right && e.RowIndex >= 0 && e.ColumnIndex >= 0)
+                dgvMemberships.CurrentCell = dgvMemberships[e.ColumnIndex, e.RowIndex];
         }
     }
 }
