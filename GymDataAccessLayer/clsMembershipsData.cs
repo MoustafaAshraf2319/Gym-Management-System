@@ -191,7 +191,7 @@ namespace GymDataAccessLayer
                              TotalPrice = @TotalPrice,
                              IsCancelled = @IsCancelled,
                              CancellationDate = @CancellationDate,
-                             MembershipPlanID = @MembershipPlanID,
+                             MembershipPlanID = @MembershipPlanID
                          WHERE MembershipID = @MembershipID";
 
             try

@@ -7,6 +7,25 @@ namespace GymBusinessLayer
 {
     public class clsMembership
     {
+        public enum enSaveResult
+        {
+            Success,
+            InvalidPerson,
+            ActiveMembershipExists,
+            PlanNotAvailable,
+            InvalidDiscount,
+            InvalidPayment,
+            MemberSaveFailed,
+            MembershipSaveFailed,
+            PaymentSaveFailed,
+            Error          
+        }
+
+        public enum enCancelResult { Success, AlreadyCancelled, Expired, Error }
+
+        public enum enActivateResult { Success, AlreadyActive, Expired, ActiveMembershipExists, Error }
+
+
         public enum enMode { AddNew = 0, Update = 1 };
         public enMode Mode = enMode.AddNew;
 
@@ -72,86 +91,90 @@ namespace GymBusinessLayer
             Mode = enMode.Update;            
         }
 
-        private bool _AddNewMembership()
+        private enSaveResult _AddNewMembership()
         {
-            if (this.PersonID <= 0) return false;
+            if (this.PersonID <= 0) return enSaveResult.InvalidPerson;
+            if (this.CreatedByUserID <= 0) return enSaveResult.Error;
 
             if (IsActiveMembershipExistsForPersonID(this.PersonID))
-                return false;
+                return enSaveResult.ActiveMembershipExists;
 
             clsMembershipPlan plan = clsMembershipPlan.Find(this.MembershipPlanID);
             if (plan == null || !plan.IsActive)
-                return false;
+                return enSaveResult.PlanNotAvailable;
 
-            // 1) Validate Discount & calculate TotalPrice in BL
+            this.StartDate = this.StartDate.Date;
+            this.ExpirationDate = this.StartDate.AddMonths(plan.DurationInMonths).AddDays(-1);
+            this.BasePrice = plan.Price;
+
             if (this.Discount < 0 || this.Discount > this.BasePrice)
-                return false;
+                return enSaveResult.InvalidDiscount;
 
             this.TotalPrice = this.BasePrice - this.Discount;
 
-            // 2) Checking Payment
+            if (this.TotalPrice > 0 && (this.PaymentInfo == null || this.PaymentInfo.Amount != this.TotalPrice))
+                return enSaveResult.InvalidPayment;
+
+            enSaveResult result = enSaveResult.Error;
+
+            try
+            {
+                TransactionOptions options = new TransactionOptions
+                {
+                    IsolationLevel = System.Transactions.IsolationLevel.ReadCommitted
+                };
+                using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, options))
+                {
+                    result = _InsertMemberMembershipAndPayment();
+
+                    if (result == enSaveResult.Success)
+                        scope.Complete();
+                }
+            }
+            catch (Exception)
+            {
+                result = enSaveResult.Error;
+            }
+
+            if (result != enSaveResult.Success)
+            {
+                this.MembershipID = -1;
+                this.MemberID = -1;
+            }
+
+            return result;
+        }
+
+        private enSaveResult _InsertMemberMembershipAndPayment()
+        {
+            clsMember member = clsMember.FindByPersonID(this.PersonID);
+            if (member == null)
+            {
+                member = new clsMember();
+                member.PersonID = this.PersonID;
+                if (!member.Save())
+                    return enSaveResult.MemberSaveFailed;
+            }
+            this.MemberID = member.MemberID;
+
+            this.MembershipID = clsMembershipsData.AddNewMembership(this.StartDate, this.ExpirationDate,
+                this.BasePrice, this.Discount, this.TotalPrice, this.IsCancelled, this.CancellationDate,
+                this.MembershipPlanID, this.MemberID, this.CreatedByUserID);
+
+            if (this.MembershipID == -1)
+                return enSaveResult.MembershipSaveFailed;
+
             if (this.TotalPrice > 0)
             {
-                if (this.PaymentInfo == null)
-                    return false;
+                this.PaymentInfo.MembershipID = this.MembershipID;
+                this.PaymentInfo.PaymentDate = DateTime.Now;
+                this.PaymentInfo.CreatedByUserID = this.CreatedByUserID;
 
-                if (this.PaymentInfo.Amount != this.TotalPrice)
-                    return false;
+                if (!this.PaymentInfo.Save())
+                    return enSaveResult.PaymentSaveFailed;
             }
 
-            TransactionOptions options = new TransactionOptions
-            {
-                IsolationLevel = System.Transactions.IsolationLevel.ReadCommitted
-            };
-
-            using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, options))
-            {
-                bool isNewMember = false;
-
-                // 3) Member
-                clsMember member = clsMember.FindByPersonID(this.PersonID);
-                if (member == null)
-                {
-                    member = new clsMember();
-                    member.PersonID = this.PersonID;
-                    if (!member.Save())
-                    {
-                        this.MemberID = -1;
-                        return false;
-                    }
-                    isNewMember = true;
-                }
-                this.MemberID = member.MemberID;
-
-                // 4) Membership
-                this.MembershipID = clsMembershipsData.AddNewMembership(this.StartDate, this.ExpirationDate,
-                    this.BasePrice, this.Discount, this.TotalPrice, this.IsCancelled, this.CancellationDate,
-                    this.MembershipPlanID, this.MemberID, this.CreatedByUserID);
-
-                if (this.MembershipID == -1)
-                {
-                    if (isNewMember)
-                        this.MemberID = -1;
-                    return false;
-                }
-
-                // 5) Payment
-                if (this.TotalPrice > 0)
-                {
-                    this.PaymentInfo.MembershipID = this.MembershipID;
-                    this.PaymentInfo.PaymentDate = DateTime.Now;
-
-                    if (!this.PaymentInfo.Save())
-                    {
-                        this.MembershipID = -1;
-                        if (isNewMember)
-                            this.MemberID = -1;
-                        return false;
-                    }
-                }
-                scope.Complete();
-                return true;
-            }
+            return enSaveResult.Success;
         }
 
         private bool _UpdateMembership()
@@ -161,34 +184,25 @@ namespace GymBusinessLayer
                 this.CancellationDate, this.MembershipPlanID);
         }
 
-        public bool Save()
+        public enSaveResult Save()
         {
             if (!this.IsCancelled)
-            {
                 this.CancellationDate = DateTime.MinValue;
-            }
             else if (this.CancellationDate == DateTime.MinValue)
-            {
                 this.CancellationDate = DateTime.Now;
-            }
 
             switch (Mode)
             {
                 case enMode.AddNew:
-                    if (_AddNewMembership())
-                    {
+                    enSaveResult result = _AddNewMembership();
+                    if (result == enSaveResult.Success)
                         Mode = enMode.Update;
-                        return true;
-                    }
-                    else
-                    {
-                        return false;
-                    }
+                    return result;
+                    
                 case enMode.Update:
-
-                    return _UpdateMembership();
+                    return _UpdateMembership() ? enSaveResult.Success : enSaveResult.Error;
             }
-            return false;
+            return enSaveResult.Error;
         }
 
         public static clsMembership Find(int MembershipID)
@@ -239,12 +253,17 @@ namespace GymBusinessLayer
                 member, plan, payment);
         }
 
-        public  bool Cancel()
+        public enCancelResult Cancel()
         {
-            if (Mode != enMode.Update || this.IsCancelled)
-                return false;
+            if(Mode != enMode.Update)
+                return enCancelResult.Error;
 
-            bool previousIsCancelled = this.IsCancelled;
+            if(this.IsCancelled)
+                return enCancelResult.AlreadyCancelled;
+
+            if (this.ExpirationDate.Date < DateTime.Today)
+                return enCancelResult.Expired;
+
             DateTime previousCancellationDate = this.CancellationDate;
 
             this.IsCancelled = true;
@@ -252,12 +271,41 @@ namespace GymBusinessLayer
 
             if (!_UpdateMembership())
             {
-                this.IsCancelled = previousIsCancelled;
+                this.IsCancelled = false;
                 this.CancellationDate = previousCancellationDate;
-                return false;
+                return enCancelResult.Error;
             }
 
-            return true;
+            return enCancelResult.Success;
+        }
+
+        public enActivateResult Activate()
+        {
+            if (Mode != enMode.Update)
+                return enActivateResult.Error;
+
+            if (this.ExpirationDate.Date < DateTime.Today)
+                return enActivateResult.Expired;
+
+            if (!this.IsCancelled)
+                return enActivateResult.AlreadyActive;
+
+            if (IsActiveMembershipExistsForPersonID(this.PersonID))
+                return enActivateResult.ActiveMembershipExists;
+
+            DateTime previousCancellationDate = this.CancellationDate;
+
+            this.IsCancelled = false;
+            this.CancellationDate = DateTime.MinValue;
+
+            if (!_UpdateMembership())
+            {
+                this.IsCancelled = true;
+                this.CancellationDate = previousCancellationDate;
+                return enActivateResult.Error;
+            }
+
+            return enActivateResult.Success;
         }
 
         public bool Delete()
