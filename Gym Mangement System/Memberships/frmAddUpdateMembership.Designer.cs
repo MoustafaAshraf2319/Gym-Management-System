@@ -37,7 +37,6 @@
             this.btnBackToPersonInfo = new System.Windows.Forms.Button();
             this.btnNextPayment = new System.Windows.Forms.Button();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.chkIsActive = new System.Windows.Forms.CheckBox();
             this.txtDiscount = new System.Windows.Forms.TextBox();
             this.label13 = new System.Windows.Forms.Label();
             this.lblExpirationDate = new System.Windows.Forms.Label();
@@ -172,7 +171,6 @@
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.chkIsActive);
             this.groupBox2.Controls.Add(this.txtDiscount);
             this.groupBox2.Controls.Add(this.label13);
             this.groupBox2.Controls.Add(this.lblExpirationDate);
@@ -190,17 +188,6 @@
             this.groupBox2.TabIndex = 128;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Membership Information";
-            // 
-            // chkIsActive
-            // 
-            this.chkIsActive.AutoSize = true;
-            this.chkIsActive.ForeColor = System.Drawing.Color.Black;
-            this.chkIsActive.Location = new System.Drawing.Point(339, 105);
-            this.chkIsActive.Name = "chkIsActive";
-            this.chkIsActive.Size = new System.Drawing.Size(108, 29);
-            this.chkIsActive.TabIndex = 25;
-            this.chkIsActive.Text = "Is Active";
-            this.chkIsActive.UseVisualStyleBackColor = true;
             // 
             // txtDiscount
             // 
@@ -671,7 +658,6 @@
         private System.Windows.Forms.TextBox txtAmount;
         private System.Windows.Forms.Label lblTotal;
         private System.Windows.Forms.Label label17;
-        private System.Windows.Forms.CheckBox chkIsActive;
         private System.Windows.Forms.Button btnBackToPersonInfo;
         private System.Windows.Forms.Button btnBackToMembership;
     }

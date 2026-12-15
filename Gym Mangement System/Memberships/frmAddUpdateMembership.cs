@@ -14,24 +14,13 @@ namespace Gym_Management_System.Memberships
 {
     public partial class frmAddUpdateMembership : Form
     {
-        public enum enMode { AddNew = 0, Update = 1 }
-        private enMode _Mode;
 
         private clsMembershipPlan _SelectedPlan;
         private clsMembership _Membership;
 
-        private int _MembershipID = -1;
         public frmAddUpdateMembership()
         {
             InitializeComponent();
-            _Mode = enMode.AddNew;
-        }
-
-        public frmAddUpdateMembership(int MembershipID)
-        {
-            InitializeComponent();
-            _MembershipID = MembershipID;
-            _Mode = enMode.Update;
         }
 
         private void _FillPlansInComboBox()
@@ -46,90 +35,30 @@ namespace Gym_Management_System.Memberships
         private void _ResetDefaultValues()
         {
             _FillPlansInComboBox();            
-            if (_Mode == enMode.AddNew)
-            {
-                lblTitle.Text = "Add New Membership";
-                this.Text = lblTitle.Text;
-                _Membership = new clsMembership();
-                _Membership.PaymentInfo = new clsPayment();
-                ctrlPersonCardWithFilter1.FilterFocus();
-                txtDiscount.Text = "0";
-                tpMembershipInfo.Enabled = false;
-                tpPayment.Enabled = false;
-
-                if(cbPlans.Items.Count > 0) 
-                    cbPlans.SelectedIndex = 0;
-
-                _SelectedPlan = clsMembershipPlan.Find(cbPlans.Text);
-                chkIsActive.Checked = true;
-                cbPaymentMethods.SelectedIndex = 0;
-                dtpStartDate.Value = DateTime.Now;
-                _UpdateTotalLabel();
-                txtAmount.Text = lblTotal.Text;
-                txtAmount.ReadOnly = true;
-                chkIsActive.Enabled = false;
-            }
-            else
-            {
-                lblTitle.Text = "Update Membership";
-                this.Text = lblTitle.Text;
-                btnSave.Enabled = true;
-                txtAmount.Enabled = false;
-                cbPaymentMethods.Enabled = false;
-                cbPlans.Enabled = false;
-                txtDiscount.ReadOnly = true;
-                dtpStartDate.Enabled = false;
-            }
-        }
-
-        private void _LoadData()
-        {
             
-            _Membership = clsMembership.Find(_MembershipID);
-            
-            if (_Membership == null)
-            {
-                MessageBox.Show("No Membership with ID = " + _MembershipID, " Not Found", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                this.Close();
-                return;
-            }
-            ctrlPersonCardWithFilter1.FilterEnabled = false;
-            ctrlPersonCardWithFilter1.LoadData(_Membership.MemberInfo.PersonID);
+            lblTitle.Text = "Add New Membership";
+            this.Text = lblTitle.Text;
+            _Membership = new clsMembership();
+            _Membership.PaymentInfo = new clsPayment();
+            ctrlPersonCardWithFilter1.FilterFocus();
+            txtDiscount.Text = "0";
+            tpMembershipInfo.Enabled = false;
+            tpPayment.Enabled = false;
 
-            _SelectedPlan = _Membership.PlanInfo;
-            string planName = _Membership.PlanInfo.Name;
-            if (cbPlans.FindStringExact(planName) == -1)
-                cbPlans.Items.Add(planName);            // Inactive Plan
-            cbPlans.SelectedIndex = cbPlans.FindStringExact(planName);
+            if(cbPlans.Items.Count > 0) 
+                cbPlans.SelectedIndex = 0;
 
-            lblPlanID.Text = _Membership.MembershipPlanID.ToString();
-            lblPlanName.Text = _Membership.PlanInfo.Name;
-            lblIsActive.Text = _Membership.PlanInfo.IsActive ? "Yes" : "No";
-            lblPrice.Text = _Membership.BasePrice.ToString();
-            lblDescription.Text = _Membership.PlanInfo.Description;
-            lblMembershipID.Text = _Membership.MembershipID.ToString();
-            lblMemberID.Text = _Membership.MemberID.ToString();
-            dtpStartDate.Value = _Membership.StartDate;
-            lblExpirationDate.Text = _Membership.ExpirationDate.ToShortDateString();
-            txtDiscount.Text = _Membership.Discount.ToString();
-            chkIsActive.Checked = !_Membership.IsCancelled;
-            lblTotal.Text = _Membership.TotalPrice.ToString();
-            txtDiscount.CausesValidation = false;
-            // Condition if discount 100% there is no payment 
-            if (_Membership.PaymentInfo != null)
-            {
-                txtAmount.Text = _Membership.PaymentInfo.Amount.ToString();
-                cbPaymentMethods.SelectedItem = _Membership.PaymentInfo.Method;
-            }
-            else
-                txtAmount.Text = "0";
+            _SelectedPlan = clsMembershipPlan.Find(cbPlans.Text);
+            cbPaymentMethods.SelectedIndex = 0;
+            dtpStartDate.Value = DateTime.Now;
+            _UpdateTotalLabel();
+            txtAmount.Text = lblTotal.Text;
+            txtAmount.ReadOnly = true;
         }
 
         private void frmAddUpdateMembership_Load(object sender, EventArgs e)
         {
             _ResetDefaultValues();
-            if (_Mode == enMode.Update)
-                _LoadData();
         }
 
         private bool _HandleActiveMembership()
@@ -137,7 +66,7 @@ namespace Gym_Management_System.Memberships
             bool HasActiveMembership = clsMembership.IsActiveMembershipExistsForPersonID
                 (ctrlPersonCardWithFilter1.PersonID);
 
-            if (HasActiveMembership && _Mode == enMode.AddNew)
+            if (HasActiveMembership)
             {
                 MessageBox.Show("Person Already has an active membership, Please choose another person",
                     "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -163,9 +92,7 @@ namespace Gym_Management_System.Memberships
             tpMembershipInfo.Enabled = true;
             tcMembership.SelectedTab = tcMembership.TabPages["tpMembershipInfo"];
 
-            if (_Mode == enMode.AddNew)
-                txtDiscount.Focus();
-
+            txtDiscount.Focus();
         }
 
         private void _UpdateExpirationLabel()
@@ -177,22 +104,19 @@ namespace Gym_Management_System.Memberships
 
         private void _HandleMembershipInfo()
         {
-            decimal discount = decimal.Parse(txtDiscount.Text);
+            if (!decimal.TryParse(txtDiscount.Text, out decimal discount))
+                discount = 0;
 
             _Membership.PersonID = ctrlPersonCardWithFilter1.PersonID;
-            _Membership.PlanInfo = _SelectedPlan;
-            _Membership.IsCancelled = !chkIsActive.Checked;
-            _Membership.BasePrice = _SelectedPlan.Price;
-            _Membership.Discount = discount;
-            _Membership.TotalPrice = _SelectedPlan.Price - discount;
-            _Membership.StartDate = dtpStartDate.Value.Date;
-            _Membership.ExpirationDate = _Membership.StartDate.AddMonths(_SelectedPlan.DurationInMonths);
             _Membership.MembershipPlanID = _SelectedPlan.MembershipPlanID;
+            _Membership.IsCancelled = false;
+            _Membership.Discount = discount;
+            _Membership.StartDate = dtpStartDate.Value.Date;
         }
 
         private void _HandlePaymentInfo()
         {
-            _Membership.PaymentInfo.Amount = decimal.Parse(txtAmount.Text);
+            _Membership.PaymentInfo.Amount = _SelectedPlan.Price - _Membership.Discount;
             _Membership.PaymentInfo.Method = cbPaymentMethods.Text;
             _Membership.PaymentInfo.CreatedByUserID = clsGlobal.CurrentUser.UserID;
         }       
@@ -202,35 +126,64 @@ namespace Gym_Management_System.Memberships
             if(!this.ValidateChildren())
                 return;            
 
-            if (_Mode == enMode.AddNew)
+            if (_SelectedPlan == null)
             {
-                if (_SelectedPlan == null)
-                {
-                    MessageBox.Show("Please select a valid plan.", "Validation",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-                _HandleMembershipInfo();
-                _HandlePaymentInfo();
+                MessageBox.Show("Please select a valid plan.", "Validation",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
-            else
-            {
-                _Membership.IsCancelled = !chkIsActive.Checked;
-            }
+            _HandleMembershipInfo();
+            _HandlePaymentInfo();
             _Membership.CreatedByUserID = clsGlobal.CurrentUser.UserID;
 
-            if (_Membership.Save())
+
+            clsMembership.enSaveResult result = _Membership.Save();
+
+            if (result != clsMembership.enSaveResult.Success)
             {
-                lblMembershipID.Text = _Membership.MembershipID.ToString();
-                _Mode = enMode.Update;
-                MessageBox.Show("Membership saved successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                btnSave.Enabled = false;
-                tpMembershipInfo.Enabled = false;
-                tpPayment.Enabled = false;
-                tpPersonInfo.Enabled = false;
+                _ShowSaveError(result);
+                return;
             }
-            else
-                MessageBox.Show("Failed to save Membership", "Fail", MessageBoxButtons.OK, MessageBoxIcon.Error);            
+
+            lblMembershipID.Text = _Membership.MembershipID.ToString();
+            MessageBox.Show("Membership saved successfully", "Success",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            btnSave.Enabled = false;
+            tpMembershipInfo.Enabled = false;
+            tpPayment.Enabled = false;
+            tpPersonInfo.Enabled = false;
+        }
+
+        private void _ShowSaveError(clsMembership.enSaveResult result)
+        {
+            switch (result)
+            {
+                case clsMembership.enSaveResult.InvalidPerson:
+                    MessageBox.Show("Please select a person first.", "Validation",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    break;
+                case clsMembership.enSaveResult.ActiveMembershipExists:
+                    MessageBox.Show("This person already has an active membership.", "Not Allowed",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    break;
+                case clsMembership.enSaveResult.PlanNotAvailable:
+                    MessageBox.Show("The selected plan is not available.", "Invalid Plan",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    break;
+                case clsMembership.enSaveResult.InvalidDiscount:
+                    MessageBox.Show("Discount must be between 0 and the base price.", "Invalid Discount",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    break;
+                case clsMembership.enSaveResult.InvalidPayment:
+                    MessageBox.Show("The payment amount doesn't match the membership total.", "Invalid Payment",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    break;
+                default:
+                    MessageBox.Show("Failed to save the membership. Please try again.", "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    break;
+            }
         }
 
         private void txtDiscount_KeyPress(object sender, KeyPressEventArgs e)
@@ -240,7 +193,7 @@ namespace Gym_Management_System.Memberships
 
         private void _UpdateTotalLabel()
         {
-            if (_Mode == enMode.Update || _SelectedPlan == null)
+            if (_SelectedPlan == null)
                 return;
 
             decimal discount;
