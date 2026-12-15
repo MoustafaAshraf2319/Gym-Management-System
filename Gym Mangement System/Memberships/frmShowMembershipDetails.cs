@@ -46,12 +46,5 @@ namespace Gym_Management_System.Memberships
         {
             _LoadData();
         }
-
-        private void lleditMembership_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            frmAddUpdateMembership frm = new frmAddUpdateMembership(_MembershipID);
-            frm.ShowDialog();
-            frmShowMembershipDetails_Load(null, null);
-        }
     }
 }

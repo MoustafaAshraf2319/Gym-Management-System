@@ -25,6 +25,7 @@ namespace Gym_Management_System.Memberships
 
         private void _FillPlansInComboBox()
         {
+            cbPlans.Items.Clear();
             DataTable _dtAllPlans = clsMembershipPlan.GetAllActiveMembershipPlans();
             foreach(DataRow row in _dtAllPlans.Rows)
             {
@@ -114,9 +115,21 @@ namespace Gym_Management_System.Memberships
             _Membership.StartDate = dtpStartDate.Value.Date;
         }
 
+        private decimal _CalculateTotalPrice()
+        {
+            if (_SelectedPlan == null)
+                return 0m;
+
+            if (!decimal.TryParse(txtDiscount.Text.Trim(), out decimal discount) ||
+                discount < 0 || discount > _SelectedPlan.Price)
+                discount = 0m;
+
+            return _SelectedPlan.Price - discount;
+        }
+
         private void _HandlePaymentInfo()
         {
-            _Membership.PaymentInfo.Amount = _SelectedPlan.Price - _Membership.Discount;
+            _Membership.PaymentInfo.Amount = _CalculateTotalPrice();
             _Membership.PaymentInfo.Method = cbPaymentMethods.Text;
             _Membership.PaymentInfo.CreatedByUserID = clsGlobal.CurrentUser.UserID;
         }       
@@ -201,7 +214,7 @@ namespace Gym_Management_System.Memberships
                 discount < 0 || discount > _SelectedPlan.Price)
                 discount = 0;
 
-            lblTotal.Text = (_SelectedPlan.Price - discount).ToString();
+            lblTotal.Text = _CalculateTotalPrice().ToString();
             txtAmount.Text = lblTotal.Text;
         }
 

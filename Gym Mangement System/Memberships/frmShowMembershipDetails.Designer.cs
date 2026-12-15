@@ -42,7 +42,6 @@
             this.label6 = new System.Windows.Forms.Label();
             this.lblPlanName = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
-            this.lleditMembership = new System.Windows.Forms.LinkLabel();
             this.btnClose = new System.Windows.Forms.Button();
             this.lblCreatedBy = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
@@ -175,17 +174,6 @@
             this.label8.TabIndex = 13;
             this.label8.Text = "Plan Name :";
             // 
-            // lleditMembership
-            // 
-            this.lleditMembership.AutoSize = true;
-            this.lleditMembership.Location = new System.Drawing.Point(701, 262);
-            this.lleditMembership.Name = "lleditMembership";
-            this.lleditMembership.Size = new System.Drawing.Size(158, 25);
-            this.lleditMembership.TabIndex = 15;
-            this.lleditMembership.TabStop = true;
-            this.lleditMembership.Text = "Edit Membership";
-            this.lleditMembership.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lleditMembership_LinkClicked);
-            // 
             // btnClose
             // 
             this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
@@ -236,7 +224,6 @@
             this.Controls.Add(this.lblCreatedBy);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.btnClose);
-            this.Controls.Add(this.lleditMembership);
             this.Controls.Add(this.lblPlanName);
             this.Controls.Add(this.label8);
             this.Controls.Add(this.lblStatus);
@@ -279,7 +266,6 @@
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label lblPlanName;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.LinkLabel lleditMembership;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Label lblCreatedBy;
         private System.Windows.Forms.Label label9;
